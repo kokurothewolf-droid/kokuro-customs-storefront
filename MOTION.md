@@ -107,3 +107,25 @@ Flow: Human Mode home -> secret button (`FurryPrompt`) -> full-screen Matrix int
 ## Not verified
 
 None of this has been rendered or profiled in a browser, including the Matrix intro, the prompt, and mode switching. Check on a real phone and a mid-range laptop: reveal timing, parallax smoothness, the hero canvas frame time, the transition cover, that nothing flashes hidden on route changes, rain frame rate, audio toggle, Skip, rapid clicks, and repeated Human/Furry switching.
+
+## Kokuro FX: the tactile layer (`motion/kokuro-fx.js`)
+
+Built on the ideas in [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) (MIT): controls that squash and overshoot on springs, with drawn effects (smoke, impact bursts, slashes, crystal chips, speed lines, accent wedges) and sound-effect lettering on one canvas over the page. Sakuga's components are custom elements with a lavender and pink look; Kokuro FX re-implements the same effect vocabulary as one delegated script in ivory, crimson and black, with claw slashes and katakana lettering in the brand serif (Human Mode: ドン, カチッ, ズザッ, ゴゴゴ; Furry Mode: ワン!, ポン, ワフ). No component needed wiring: it listens at the document level.
+
+| Moment | What happens |
+|---|---|
+| Any button, chip, swatch, icon, stepper, card | Squashes on press (spring, volume kept), overshoots and wobbles on release |
+| Big commits (Add to cart, Start a commission) | Impact frame (one-frame invert), burst, wedges, corner dust, ドン |
+| Add to cart | Product thumbnail anticipates, smears along an arc into the cart drawer line, lands with a burst and ring; badge and thumb pop |
+| Cart drawer / secret prompt | Spring-in with skew overshoot; speed lines and dust on landing |
+| Route change | Existing claw wipe, plus a crimson crescent slash and speed lines as it uncovers (Human/Furry theme swap gets a large ドン) |
+| Product gallery / colour change | Claw wipe across the photo |
+| Counters (badge, prices, quantities, totals) | Pop with overshoot when the text changes |
+| Text inputs | A small dust puff off the caret per key (fine pointers, full tier) |
+| Validation | Field shakes, wedges, and one "Check the highlighted fields" toast that streaks in and lands in dust |
+| Sending (busy button) | Claw-stripe barber pole, pebbles and ゴゴゴ while it says "Sending" |
+| Order placed / inquiry received | Big burst, slashes, shards, drawn check, ドン. "Order not sent" shakes and skids instead |
+| Home hero (once per load) | Slash through the headline, burst and ドン as the last line lands |
+| `data-fx="landing"` | Dust where a revealed block touches down |
+
+Tuning: `data-fx="hit|btn|btn2|chip|swatch|icon|step|card|nav|none"` forces a reaction level on any control. Form submit buttons are always `btn` (the celebration waits for a real success). API: `window.KokuroFX` (burst, puff, shards, slash, lines, ticks, ring, kira, wob, check, sfx, toast, celebrate, fail, shake, kick, pop, impact, fly). Palette follows the theme. Tiers match KokuroMotion: reduced motion = nothing moves and nothing is drawn; lite = squash and wedges only; full = everything. Effects are capped at 140 live particles and the canvas loop stops when idle. Verified in desktop Chrome (hero intro, add-to-cart flight, drawer, route wipe, cart stepper, checkout submit); not yet checked on a real phone, in Safari or Firefox, or at sustained frame rate.

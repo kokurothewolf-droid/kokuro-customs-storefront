@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="./theme/furry.css">
 <script src="./motion/kokuro-motion.js"></script>
 <script src="./motion/scroll-acts.js"></script>
+<script src="./motion/kokuro-fx.js"></script>
 </head>
 <body>
 <x-dc>
@@ -230,7 +231,7 @@ class Component extends DCLogic {
       const variants = [];
       colors.forEach((c) => sizes.forEach((s) => variants.push({
         id: c.id + '/' + s.id, colorId: c.id, sizeId: s.id,
-        priceCents: priceFor ? priceFor(s.label) : price,
+        priceCents: ((c) => (c % 100 === 0 ? c - 1 : c))(priceFor ? priceFor(s.label) : price), // charm pricing: $50 -> $49.99
         inStock: !(oos && oos(c.id, s.label))
       })));
       return { colors, sizes, variants };
@@ -257,7 +258,8 @@ class Component extends DCLogic {
       'poster-want-you': '48683d451a9b5cf332ae3eb87d143bc8.jpg', 'poster-unite': '1e5a4942142277baeb9195ea5dd33221.jpg',
       'poster-we-can': '9303d39a6b3d6b157f8fe2d274994a06.jpg', 'poster-future': 'ba66442c0f769a81176c8fe70e3985f9.jpg',
       'poster-wilder': '2658184fff5d2985f995396c8eca188b.jpg',
-      'poster-gta-furry-ban': 'c8cac61bad01b770dbbb379ef73092a1.jpg'
+      'poster-gta-furry-ban': 'c8cac61bad01b770dbbb379ef73092a1.jpg',
+      'furry-pride-flag': 'd88573f7553692b7dafc7d969eaa46b7.webp'
     };
     const ph = (key, pos) => ({ kind: 'photo', src: B(IMG[key]), pos: pos || '50% 50%', zoom: 1 });
     const APP = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
@@ -415,6 +417,15 @@ class Component extends DCLogic {
         const p = poster('poster-gta-vi-furry-ban', 'poster-gta-furry-ban', 'GTA VI Furry Ban Poster', 'A black-and-white protest poster: fifteen cop cars, one foam tail. "Repeal Leonida\'s Furry Ban."');
         const fix = (m) => Object.assign({}, m, { fit: 'contain', bg: '#0b0603' });
         return Object.assign(p, { media: fix(p.media), gallery: p.gallery.map(fix) });
+      })(),
+      (() => { // the flag is wide: shown whole on its own white ground, not cropped to the 4:5 frame
+        const p = C({ id: 'furry-progress-pride-flag', sku: 'KC-FLG-001', name: 'Furry Progress Pride Flag', category: 'ready', ready: true, tag: 'New',
+          imgs: ['furry-pride-flag'], sizes: ['34½ x 56 in'], price: 3499,
+          blurb: 'The Progress Pride chevron with a rainbow paw print in the triangle. The polyester won\'t crease or shrink, so it keeps its colors and lasts a long time. Ready-made; printed on one side with a blank reverse.',
+          details: ['100% polyester', 'Knitted fabric', 'Fabric weight: 4.42 oz/yd² (150 g/m²)', 'Print on one side', 'Blank reverse side', 'Double-fold hem', '2 iron grommets', 'Fabric is OEKO-TEX® STANDARD 100 certified (Certificate No. D09-1028, Hohenstein Laboratories)', 'Size: 34½ x 56 inches'],
+          caption: 'Product mockup. Printed on one side; reverse is blank.' });
+        const fix = (m) => Object.assign({}, m, { fit: 'contain', bg: '#26262a' });
+        return Object.assign(p, { media: fix(p.media), gallery: p.gallery.map(fix) });
       })()
     ].sort((a, b) => ((b.ready ? 1 : 0) + (b.id === 'poster-gta-vi-furry-ban' ? 1 : 0)) - ((a.ready ? 1 : 0) + (a.id === 'poster-gta-vi-furry-ban' ? 1 : 0))); // ready-made first (stable), so "Featured" leads with them
   }
@@ -532,7 +543,7 @@ class Component extends DCLogic {
     const onCommission = () => go({ view: 'custom' });
 
     // Home page ready-made strip: curated order. The Make Fur, Not War poster is deliberately left off the home page (still in the shop).
-    const HOME_READY = ['poster-gta-vi-furry-ban', 'pawtagonia-tee', 'furrberry-tee', 'zerofox-tee', 'zerofox-90s-tee', 'poster-i-want-you'];
+    const HOME_READY = ['poster-gta-vi-furry-ban', 'furry-progress-pride-flag', 'pawtagonia-tee', 'furrberry-tee', 'zerofox-tee', 'zerofox-90s-tee', 'poster-i-want-you'];
     const readyCards = HOME_READY.map((id) => byId[id]).filter(Boolean).map(toCard);
     const tiles = ['baseball-jersey', 'pullover-hoodie', 'snapback'].map((id) => byId[id]).filter(Boolean).map(toCard);
 
