@@ -62,7 +62,7 @@ Money is integer cents, formatted by `money()`. Lines merge on product + variant
 - Photos are the original Printful-style mockups, resized to about 1000px.
 
 ## Not carried over from the original store (next agent)
-- Commission checkout: the deposit flow, custom-details fields (jersey name/number, bar tee fields), ref-sheet upload, multi-currency (USD/EUR/CAD) with tax (8% US, 21% EU VAT, 13% CAD GST/HST), Venmo / Cash App / PayPal handling, EmailJS and Formspree. This preview has a plain cart only.
+- Commission checkout extras (the basic deposit checkout exists now):  custom-details fields (jersey name/number, bar tee fields), ref-sheet upload, multi-currency (USD/EUR/CAD) with tax (8% US, 21% EU VAT, 13% CAD GST/HST), Venmo / Cash App / PayPal handling, EmailJS and Formspree. This preview has a plain cart only.
 - Size charts, the poster "Buy on Printful" links, and the original FAQ page.
 - Stock flags are all "in stock" and SKUs are invented.
 
@@ -70,8 +70,11 @@ Money is integer cents, formatted by `money()`. Lines merge on product + variant
 - Ratings, review counts, wishlist hearts and "42 products" style counts from the mockups are intentionally not built.
 - Home page headline and about copy are from the design mockups; confirm before launch.
 
+## Checkout config (edit in `Main.dc.html` -> `checkoutConfig`)
+`{ venmo, cashapp, email, endpoint, accessKey }`. `endpoint` is a Formspree form (`https://formspree.io/f/mppdgrba`); orders are POSTed as JSON (`name, email, phone, orderNumber, dueNow, message`). The cart is cleared and "Order received" shown only when the endpoint returns 2xx; otherwise the page shows "Order not sent" with a copyable summary and keeps the cart. `email` (optional) enables an "Email this order" fallback link. Swap in a processor by replacing `CheckoutPage.send()`.
+
 ## Not built (next agent)
-1. Checkout (button disabled): order creation, payment provider, tax, shipping.
+1. Checkout is built (`CheckoutPage.dc.html`, route `view: 'checkout'`) but payments are manual: after a successful order POST it shows the Venmo / Cash App handles and an order number (`KC-YYMMDD-XXXX`) for the payment note. Charges: ready-made in full + $25 deposit per custom piece (custom = `product.ready === false`); balance billed after mockup approval; shipping and tax quoted after order. Still to build: a payment processor (Stripe planned; no PayPal), server-side order creation, tax and shipping calculation.
 2. Fulfillment: print-partner order submission, webhooks, tracking.
 3. Inquiry file upload (form takes a link) and an admin review queue.
 4. Accounts, saved carts, wishlist.

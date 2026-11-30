@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kokuro Checkout Page</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/human.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.kck{color:var(--k-ink);font-family:var(--k-font-body)}
+.kck *{box-sizing:border-box}
+.kck-body{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:48px;align-items:start;padding-top:36px;padding-bottom:64px}
+.kck-sec{margin:0 0 28px;padding:24px;background:var(--k-surface);border:1px solid var(--k-line-strong)}
+.kck-sec h2{margin:0 0 6px;font-size:34px;line-height:1}
+.kck-sub{margin:0 0 18px;font-size:13px;line-height:1.5;color:var(--k-muted)}
+.kck-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.kck-f{margin-bottom:6px}
+.kck-opt{font-weight:500;color:var(--k-muted)}
+.kck-cust{padding:16px 0;border-top:1px solid var(--k-line-strong)}
+.kck-cust:first-of-type{border-top:0;padding-top:0}
+.kck-cust h3{margin:0 0 10px;font-size:15px;font-weight:700}
+.kck-cust h3 span{font-weight:500;color:var(--k-muted)}
+.kck-sum{position:sticky;top:96px}
+.kck-sum h2{margin:0 0 14px;font-size:38px;line-height:1}
+.kck-li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--k-line-strong);font-size:14px}
+.kck-li b{display:block;font-weight:700}
+.kck-li small{display:block;margin-top:2px;font-size:12px;color:var(--k-muted)}
+.kck-li>span:last-child{font-weight:700;white-space:nowrap}
+.kck-r{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--k-line-strong);font-size:15px}
+.kck-r span:last-child{font-weight:700}
+.kck-r.dim span:last-child{font-weight:500;color:var(--k-ink-dim)}
+.kck-t{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 8px;font-family:var(--k-font-display);font-style:italic;text-transform:uppercase}
+.kck-t span:first-child{font-size:30px}.kck-t span:last-child{font-size:42px}
+.kck-fine{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--k-muted)}
+.kck-fail{margin:14px 0 0;padding:12px 14px;border:1px solid var(--k-accent);font-size:14px;line-height:1.5}
+.kck-done{max-width:760px;margin:0 auto;padding:48px 0 72px}
+.kck-done h2{margin:0 0 14px;font-size:clamp(44px,6vw,76px);line-height:.92}
+.kck-done p{margin:0 0 14px;font-size:15px;line-height:1.6;color:var(--k-ink-dim)}
+.kck-num{display:inline-block;margin:4px 0 18px;padding:10px 16px;font-family:var(--k-font-display);font-size:34px;letter-spacing:.06em;background:var(--k-accent);color:var(--k-on-accent)}
+.kck-pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.kck-pay div{padding:18px;background:var(--k-surface);border:1px solid var(--k-line-strong)}
+.kck-pay h3{margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--k-muted)}
+.kck-pay p{margin:0;font-size:22px;font-weight:700;color:var(--k-ink);word-break:break-all}
+.kck-steps{margin:0 0 22px;padding-left:20px;font-size:15px;line-height:1.7;color:var(--k-ink-dim)}
+.kck-txt{width:100%;min-height:220px;font-family:monospace;font-size:12px}
+.kck-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.kck-empty{padding:72px 0;text-align:center}
+@media (max-width:1000px){.kck-body{grid-template-columns:minmax(0,1fr);gap:28px}.kck-sum{position:static}}
+@media (max-width:560px){.kck-row,.kck-pay{grid-template-columns:minmax(0,1fr)}.kck-sec{padding:18px}}
+</style>
+</helmet>
+<div class="kck k-root" style="min-height: 0">
+<dc-import name="PageBanner" title-a="Check" title-b="out" subtitle="" art="claw" kanji="{{ true }}" hint-size="100%,260px"></dc-import>
+
+<sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+<div class="k-wrap kck-empty">
+<p style="margin: 0 0 18px; font-size: 16px">Your cart is empty.</p>
+<button class="k-btn" onClick="{{ onShop }}"><span>Browse the shop</span></button>
+</div>
+</sc-if>
+
+<sc-if value="{{ isForm }}" hint-placeholder-val="{{ true }}">
+<form class="k-wrap kck-body" onSubmit="{{ submit }}" novalidate>
+<div>
+<section class="kck-sec" aria-labelledby="kck-h1">
+<h2 id="kck-h1" class="k-display">Contact</h2>
+<p class="kck-sub">We email your mockup and order updates here.</p>
+<div class="kck-row">
+<div class="kck-f"><label class="k-label" for="kck-name">Full name <b aria-hidden="true">*</b></label>
+<input id="kck-name" class="k-field" type="text" autocomplete="name" value="{{ name }}" onChange="{{ onName }}" aria-invalid="{{ nameBad }}">
+<p class="k-err">{{ nameErr }}</p></div>
+<div class="kck-f"><label class="k-label" for="kck-email">Email <b aria-hidden="true">*</b></label>
+<input id="kck-email" class="k-field" type="email" autocomplete="email" value="{{ email }}" onChange="{{ onEmail }}" aria-invalid="{{ emailBad }}">
+<p class="k-err">{{ emailErr }}</p></div>
+<div class="kck-f"><label class="k-label" for="kck-phone">Phone <span class="kck-opt">(optional)</span></label>
+<input id="kck-phone" class="k-field" type="tel" autocomplete="tel" value="{{ phone }}" onChange="{{ onPhone }}"></div>
+</div>
+</section>
+
+<section class="kck-sec" aria-labelledby="kck-h2">
+<h2 id="kck-h2" class="k-display">Shipping address</h2>
+<p class="kck-sub">We ship internationally. Shipping and tax are quoted after you order and confirmed with you before you pay for them.</p>
+<div class="kck-f"><label class="k-label" for="kck-a1">Address <b aria-hidden="true">*</b></label>
+<input id="kck-a1" class="k-field" type="text" autocomplete="address-line1" value="{{ addr1 }}" onChange="{{ onAddr1 }}" aria-invalid="{{ addr1Bad }}">
+<p class="k-err">{{ addr1Err }}</p></div>
+<div class="kck-f"><label class="k-label" for="kck-a2">Apartment, suite, etc. <span class="kck-opt">(optional)</span></label>
+<input id="kck-a2" class="k-field" type="text" autocomplete="address-line2" value="{{ addr2 }}" onChange="{{ onAddr2 }}"></div>
+<div class="kck-row">
+<div class="kck-f"><label class="k-label" for="kck-city">City <b aria-hidden="true">*</b></label>
+<input id="kck-city" class="k-field" type="text" autocomplete="address-level2" value="{{ city }}" onChange="{{ onCity }}" aria-invalid="{{ cityBad }}">
+<p class="k-err">{{ cityErr }}</p></div>
+<div class="kck-f"><label class="k-label" for="kck-region">State / province <span class="kck-opt">(optional)</span></label>
+<input id="kck-region" class="k-field" type="text" autocomplete="address-level1" value="{{ region }}" onChange="{{ onRegion }}"></div>
+<div class="kck-f"><label class="k-label" for="kck-zip">Postal code <b aria-hidden="true">*</b></label>
+<input id="kck-zip" class="k-field" type="text" autocomplete="postal-code" value="{{ zip }}" onChange="{{ onZip }}" aria-invalid="{{ zipBad }}">
+<p class="k-err">{{ zipErr }}</p></div>
+<div class="kck-f"><label class="k-label" for="kck-country">Country <b aria-hidden="true">*</b></label>
+<input id="kck-country" class="k-field" type="text" list="kck-countries" autocomplete="country-name" value="{{ country }}" onChange="{{ onCountry }}" aria-invalid="{{ countryBad }}">
+<datalist id="kck-countries"><option value="United States"></option><option value="Canada"></option><option value="United Kingdom"></option><option value="Australia"></option><option value="Germany"></option><option value="France"></option><option value="Netherlands"></option><option value="Sweden"></option><option value="Japan"></option><option value="Mexico"></option><option value="Brazil"></option><option value="New Zealand"></option></datalist>
+<p class="k-err">{{ countryErr }}</p></div>
+</div>
+</section>
+
+<sc-if value="{{ hasCustom }}" hint-placeholder-val="{{ true }}">
+<section class="kck-sec" aria-labelledby="kck-h3">
+<h2 id="kck-h3" class="k-display">Fursona details</h2>
+<p class="kck-sub">Each custom piece needs a reference so we can design it. A link to your ref sheet works best.</p>
+<sc-for list="{{ customItems }}" as="c" hint-placeholder-count="1">
+<div class="kck-cust">
+<h3>{{ c.name }} <span>{{ c.variantLabel }} · Qty {{ c.qty }}</span></h3>
+<div class="kck-row">
+<div class="kck-f"><label class="k-label" for="{{ c.idName }}">Fursona name <b aria-hidden="true">*</b></label>
+<input id="{{ c.idName }}" class="k-field" type="text" value="{{ c.fursona }}" onChange="{{ c.onFursona }}" aria-invalid="{{ c.bad }}">
+<p class="k-err">{{ c.err }}</p></div>
+<div class="kck-f"><label class="k-label" for="{{ c.idRef }}">Ref sheet link <span class="kck-opt">(optional)</span></label>
+<input id="{{ c.idRef }}" class="k-field" type="text" placeholder="https://..." value="{{ c.ref }}" onChange="{{ c.onRef }}"></div>
+</div>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<section class="kck-sec" aria-labelledby="kck-h4">
+<h2 id="kck-h4" class="k-display">Order notes</h2>
+<p class="kck-sub">Optional. Anything we should know about your order.</p>
+<textarea class="k-field" aria-label="Order notes" style="min-height: 96px" onChange="{{ onNotes }}">{{ notes }}</textarea>
+</section>
+</div>
+
+<aside class="k-panel kck-sum" aria-labelledby="kck-sum-h">
+<h2 id="kck-sum-h" class="k-display">Your order</h2>
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+<div class="kck-li"><span><b>{{ l.name }}</b><small>{{ l.variantLabel }} · Qty {{ l.qty }}</small><small>{{ l.kindLabel }}</small></span><span>{{ l.dueLabel }}</span></div>
+</sc-for>
+<sc-if value="{{ hasReady }}" hint-placeholder-val="{{ true }}"><div class="kck-r"><span>Ready-made, paid in full</span><span>{{ readyLabel }}</span></div></sc-if>
+<sc-if value="{{ hasCustom }}" hint-placeholder-val="{{ true }}"><div class="kck-r"><span>Design deposits ({{ customCount }} × $25)</span><span>{{ depositLabel }}</span></div></sc-if>
+<div class="kck-r dim"><span>Shipping &amp; tax</span><span>Quoted after order</span></div>
+<div class="kck-t"><span>Due now</span><span>{{ dueLabel }}</span></div>
+<sc-if value="{{ hasCustom }}" hint-placeholder-val="{{ true }}"><p class="kck-fine">Custom pieces: the $25 deposit is non-refundable and covers design with two free revisions. The remaining {{ balanceLabel }} is billed after you approve the mockup.</p></sc-if>
+<button type="submit" class="k-btn k-btn--block" disabled="{{ busy }}" style="margin-top: 18px"><span>{{ submitLabel }} <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></button>
+<p class="kck-fine">You pay by Venmo or Cash App on the next screen, after your order is received.</p>
+<sc-if value="{{ hasFail }}" hint-placeholder-val="{{ false }}"><p class="kck-fail" role="alert">{{ failText }}</p></sc-if>
+<button type="button" class="k-link" onClick="{{ onBack }}" style="margin-top: 12px">Back to cart</button>
+</aside>
+</form>
+</sc-if>
+
+<sc-if value="{{ isPaid }}" hint-placeholder-val="{{ false }}">
+<div class="k-wrap"><div class="kck-done" role="status">
+<h2 class="k-display">Order <span class="k-red">received.</span></h2>
+<p>Thanks, {{ doneName }}. We have your details. Your order isn't confirmed until the payment below arrives.</p>
+<span class="kck-num">{{ orderNumber }}</span>
+<p><strong>Amount due now: {{ dueLabel }}</strong></p>
+<div class="kck-pay">
+<div><h3>Venmo</h3><p>{{ venmo }}</p></div>
+<div><h3>Cash App</h3><p>{{ cashapp }}</p></div>
+</div>
+<ol class="kck-steps">
+<li>Send {{ dueLabel }} by Venmo or Cash App.</li>
+<li>Put <strong>{{ orderNumber }}</strong> in the payment note so we can match it.</li>
+<li>We'll email {{ doneEmail }} to confirm, and quote shipping and tax before anything ships.</li>
+</ol>
+<button class="k-btn k-btn--ghost" onClick="{{ onShop }}"><span>Keep shopping</span></button>
+</div></div>
+</sc-if>
+
+<sc-if value="{{ isUnsent }}" hint-placeholder-val="{{ false }}">
+<div class="k-wrap"><div class="kck-done" role="alert">
+<h2 class="k-display">Order <span class="k-red">not sent.</span></h2>
+<p>{{ unsentWhy }} Nothing has been received and nothing is owed. Your cart is still saved.</p>
+<p>You can send these details yourself:</p>
+<textarea class="k-field kck-txt" readonly aria-label="Order details">{{ summaryText }}</textarea>
+<div class="kck-actions">
+<button class="k-btn k-btn--ghost" onClick="{{ onCopy }}"><span>{{ copyLabel }}</span></button>
+<sc-if value="{{ hasMailto }}" hint-placeholder-val="{{ false }}"><a class="k-btn" href="{{ mailto }}"><span>Email this order</span></a></sc-if>
+<button class="k-link" onClick="{{ onRetry }}">Back to checkout</button>
+</div>
+</div></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"lines":{"editor":null},"totals":{"editor":null},"config":{"editor":null},"onPlaced":{"editor":null},"onBack":{"editor":null},"onShop":{"editor":null},"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  state = { stage: 'form', name: '', email: '', phone: '', addr1: '', addr2: '', city: '', region: '', zip: '', country: '', notes: '', fursona: {}, refs: {}, errors: {}, busy: false, fail: '', orderNumber: '', snap: null, copied: false, unsentWhy: '' };
+
+  newOrderNumber() {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, '0');
+    const r = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return 'KC-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + r;
+  }
+
+  validate() {
+    const s = this.state, e = {};
+    if (!s.name.trim()) e.name = 'Tell us your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email.trim())) e.email = 'Enter a valid email address.';
+    if (!s.addr1.trim()) e.addr1 = 'Enter a street address.';
+    if (!s.city.trim()) e.city = 'Enter a city.';
+    if (!s.zip.trim()) e.zip = 'Enter a postal code.';
+    if (!s.country.trim()) e.country = 'Enter a country.';
+    (this.props.lines || []).forEach((l) => { if (l.custom && !(s.fursona[l.lineId] || '').trim()) e['f' + l.lineId] = 'Enter the fursona name.'; });
+    return e;
+  }
+
+  buildOrder(orderNumber) {
+    const s = this.state, t = this.props.totals || {};
+    const lines = (this.props.lines || []).map((l) => ({
+      item: l.name, options: l.variantLabel, qty: l.qty, type: l.custom ? 'custom' : 'ready-made',
+      lineTotal: l.totalLabel, dueNow: l.dueLabel,
+      fursonaName: l.custom ? (s.fursona[l.lineId] || '').trim() : '', refSheet: l.custom ? (s.refs[l.lineId] || '').trim() : ''
+    }));
+    const address = [s.addr1.trim(), s.addr2.trim(), s.city.trim() + (s.region.trim() ? ', ' + s.region.trim() : '') + ' ' + s.zip.trim(), s.country.trim()].filter(Boolean).join('\n');
+    const text = [
+      'ORDER ' + orderNumber, '',
+      'Name: ' + s.name.trim(), 'Email: ' + s.email.trim(), 'Phone: ' + (s.phone.trim() || '-'), '',
+      'Ship to:', address, '',
+      'Items:'
+    ].concat(lines.map((l) => '- ' + l.item + ' (' + l.options + ') x' + l.qty + ' [' + l.type + '] ' + l.lineTotal + (l.type === 'custom' ? '  | Fursona: ' + l.fursonaName + (l.refSheet ? ' | Ref: ' + l.refSheet : '') : '')))
+      .concat(['', 'Ready-made: ' + t.readyLabel, 'Design deposits: ' + t.depositLabel, 'DUE NOW: ' + t.dueLabel, 'Custom balance billed after mockup approval: ' + t.balanceLabel, 'Shipping and tax: to be quoted', '', 'Notes: ' + (s.notes.trim() || '-')]).join('\n');
+    return { orderNumber, name: s.name.trim(), email: s.email.trim(), phone: s.phone.trim(), address, lines, totals: { due: t.dueLabel, ready: t.readyLabel, deposits: t.depositLabel, balanceLater: t.balanceLabel }, notes: s.notes.trim(), text };
+  }
+
+  send(order) {
+    const cfg = this.props.config || {};
+    if (!cfg.endpoint) return Promise.resolve({ ok: false, why: 'Order submission isn\'t connected yet.' });
+    const body = { subject: 'New Kokuro order ' + order.orderNumber, _subject: 'New Kokuro order ' + order.orderNumber, name: order.name, email: order.email, phone: order.phone, orderNumber: order.orderNumber, dueNow: order.totals.due, message: order.text };
+    if (cfg.accessKey) body.access_key = cfg.accessKey;
+    return fetch(cfg.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
+      .then((r) => (r.ok ? { ok: true } : { ok: false, why: 'The order service rejected the submission.' }))
+      .catch(() => ({ ok: false, why: 'We couldn\'t reach the order service.' }));
+  }
+
+  renderVals() {
+    const s = this.state, p = this.props;
+    const lines = p.lines || [], t = p.totals || {}, cfg = p.config || {};
+    const er = s.errors || {};
+    const set = (k) => (ev) => this.setState({ [k]: ev.target.value });
+    const bad = (k) => !!er[k];
+    const noop = () => {};
+    const customItems = lines.filter((l) => l.custom).map((l) => ({
+      name: l.name, variantLabel: l.variantLabel, qty: l.qty,
+      idName: 'kck-f-' + l.lineId, idRef: 'kck-r-' + l.lineId,
+      fursona: s.fursona[l.lineId] || '', ref: s.refs[l.lineId] || '',
+      onFursona: (ev) => this.setState({ fursona: { ...s.fursona, [l.lineId]: ev.target.value } }),
+      onRef: (ev) => this.setState({ refs: { ...s.refs, [l.lineId]: ev.target.value } }),
+      bad: bad('f' + l.lineId), err: er['f' + l.lineId] || ''
+    }));
+    const snap = s.snap;
+    const mailto = cfg.email && snap ? 'mailto:' + cfg.email + '?subject=' + encodeURIComponent('Order ' + s.orderNumber) + '&body=' + encodeURIComponent(snap.text) : '';
+    const inForm = s.stage === 'form' && lines.length > 0;
+    return {
+      lines, isEmpty: s.stage === 'form' && lines.length === 0,
+      isForm: inForm, isPaid: s.stage === 'paid', isUnsent: s.stage === 'unsent',
+      customItems, hasCustom: t.customCount > 0, hasReady: t.readyCents > 0, customCount: t.customCount || 0,
+      readyLabel: t.readyLabel || '$0.00', depositLabel: t.depositLabel || '$0.00', dueLabel: t.dueLabel || '$0.00', balanceLabel: t.balanceLabel || '$0.00',
+      name: s.name, email: s.email, phone: s.phone, addr1: s.addr1, addr2: s.addr2, city: s.city, region: s.region, zip: s.zip, country: s.country, notes: s.notes,
+      onName: set('name'), onEmail: set('email'), onPhone: set('phone'), onAddr1: set('addr1'), onAddr2: set('addr2'), onCity: set('city'), onRegion: set('region'), onZip: set('zip'), onCountry: set('country'), onNotes: set('notes'),
+      nameBad: bad('name'), emailBad: bad('email'), addr1Bad: bad('addr1'), cityBad: bad('city'), zipBad: bad('zip'), countryBad: bad('country'),
+      nameErr: er.name || '', emailErr: er.email || '', addr1Err: er.addr1 || '', cityErr: er.city || '', zipErr: er.zip || '', countryErr: er.country || '',
+      busy: s.busy, submitLabel: s.busy ? 'Sending order' : 'Place order', hasFail: !!s.fail, failText: s.fail,
+      orderNumber: s.orderNumber, doneName: snap ? snap.name : '', doneEmail: snap ? snap.email : '',
+      venmo: cfg.venmo || '', cashapp: cfg.cashapp || '',
+      unsentWhy: s.unsentWhy, summaryText: snap ? snap.text : '', hasMailto: !!mailto, mailto,
+      copyLabel: s.copied ? 'Copied' : 'Copy order details',
+      onCopy: () => { try { navigator.clipboard.writeText(snap ? snap.text : ''); this.setState({ copied: true }); } catch (e) {} },
+      onRetry: () => this.setState({ stage: 'form', copied: false }),
+      onBack: p.onBack || noop, onShop: p.onShop || noop,
+      submit: (ev) => {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        if (s.busy) return;
+        const errors = this.validate();
+        this.setState({ errors, fail: '' });
+        if (Object.keys(errors).length) return;
+        const orderNumber = s.orderNumber || this.newOrderNumber();
+        const order = this.buildOrder(orderNumber);
+        this.setState({ busy: true, orderNumber, snap: order });
+        this.send(order).then((r) => {
+          if (r.ok) {
+            this.setState({ busy: false, stage: 'paid' });
+            if (p.onPlaced) p.onPlaced(order);
+            try { window.scrollTo(0, 0); } catch (e) {}
+          } else {
+            this.setState({ busy: false, stage: 'unsent', unsentWhy: r.why, copied: false });
+            try { window.scrollTo(0, 0); } catch (e) {}
+          }
+        });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

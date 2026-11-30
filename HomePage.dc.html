@@ -35,6 +35,12 @@ body{margin:0}
 .hp-pl--far img{position:absolute;right:0;top:4%;width:76%;height:96%;object-fit:cover;object-position:72% 18%;
  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 46%);mask-image:linear-gradient(90deg,transparent 0,#000 46%)}
 .hp-pl--far .m{display:none}
+.hp-pl--far .hs{animation:hp-fade 28s infinite both;opacity:0}
+.hp-pl--far .hs0{animation-name:hp-fade0;opacity:1}
+.hp-pl--far .hs1{animation-delay:7s}.hp-pl--far .hs2{animation-delay:14s}.hp-pl--far .hs3{animation-delay:21s}
+@keyframes hp-fade{0%{opacity:0}3%,22%{opacity:1}28%,100%{opacity:0}}
+@keyframes hp-fade0{0%,22%{opacity:1}28%,94%{opacity:0}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hp-pl--far .hs{animation:none;opacity:0}.hp-pl--far .hs0{opacity:1}}
 .hp-pl--mid{z-index:-3;display:grid;place-items:center start;padding-left:3%}
 .hp-kj{font-family:var(--k-font-jp);font-weight:900;font-size:min(62vh,38vw);line-height:.9;letter-spacing:.02em;color:var(--k-accent);opacity:.14;writing-mode:vertical-rl;margin:0}
 .hp-pl--claw{z-index:-2}
@@ -206,8 +212,14 @@ body{margin:0}
 <section class="hp-hero" data-act="pin" style="--span: 2.2" aria-labelledby="hp-h1">
 <div class="st">
 <div class="hp-pl hp-pl--far" style="--d: .12" aria-hidden="true">
-<img class="d" src="./assets/6c0b2281e740e00a74a4bc95e137d10f.webp" alt="" width="1672" height="941">
-<img class="m" src="./assets/84ffeef7e9819bb228b1b7e589df172a.webp" alt="" width="960" height="540">
+<img class="d hs hs0" src="./assets/2d7a04dd5dd5ad8db56547ba2b484fff.webp" alt="" width="1672" height="941">
+<img class="m hs hs0" src="./assets/b6df04e1529934b71c2cf86597931376.webp" alt="" width="960" height="540">
+<img class="d hs hs1" src="./assets/6a9a40f9521d015697b91533e55c2611.webp" alt="" width="1672" height="941">
+<img class="m hs hs1" src="./assets/b74d8edebc013510b216200c2a931f3f.webp" alt="" width="960" height="540">
+<img class="d hs hs2" src="./assets/d0d92e252ab1f7fd519e20c293c72e25.webp" alt="" width="1672" height="941">
+<img class="m hs hs2" src="./assets/df6a14cd1d204dee2bc2876ec4810b63.webp" alt="" width="960" height="540">
+<img class="d hs hs3" src="./assets/23fefb39506c0bbdabd814cc627dda3d.webp" alt="" width="1672" height="941">
+<img class="m hs hs3" src="./assets/34fc50166c5d854aa02d764b58df2fdd.webp" alt="" width="960" height="540">
 </div>
 <div class="hp-pl hp-pl--mid" style="--d: .3" aria-hidden="true"><p class="hp-kj" lang="ja">黒狼</p></div>
 <div class="hp-pl hp-pl--claw" style="--d: .7" aria-hidden="true"><img src="./assets/c683f776b1f40ef9917a32ae1dec467e.svg" alt=""></div>

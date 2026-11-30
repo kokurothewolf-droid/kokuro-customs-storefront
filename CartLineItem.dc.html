@@ -10,7 +10,7 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .kl{display:grid;grid-template-columns:minmax(0,1fr) 110px 150px 110px 44px;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--k-line-strong);color:var(--k-ink);font-family:var(--k-font-body)}
@@ -64,13 +64,13 @@ body{margin:0}
 <div class="kl-price">{{ unitPrice }}</div>
 <div class="kl-qty">
 <div class="kl-step" role="group" aria-label="Quantity for {{ name }}">
-<button onClick="{{ dec }}" disabled="{{ decDisabled }}" aria-label="Decrease quantity"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<button onClick="{{ dec }}" disabled="{{ decDisabled }}" aria-label="Decrease quantity"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
 <output aria-live="polite">{{ qty }}</output>
-<button onClick="{{ inc }}" aria-label="Increase quantity"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<button onClick="{{ inc }}" aria-label="Increase quantity"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
 </div>
 <div class="kl-total"><span class="kl-lbl">Total</span>{{ total }}</div>
-<div class="kl-rmw"><button class="kl-rm" onClick="{{ remove }}" aria-label="Remove {{ name }} from cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg></button></div>
+<div class="kl-rmw"><button class="kl-rm" onClick="{{ remove }}" aria-label="Remove {{ name }} from cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"line":{"editor":null},"$preview":{"width":1000,"height":220}}'>

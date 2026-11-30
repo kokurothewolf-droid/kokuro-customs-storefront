@@ -13,7 +13,7 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Montserrat:wght@400;500;600;700;800&amp;family=Noto+Serif+JP:wght@900&amp;family=Permanent+Marker&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@900&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>body{margin:0;background:#0B0B0B}</style>
 </helmet>
 <div class="k-root" data-theme="{{ theme }}">
@@ -43,7 +43,11 @@
 </sc-if>
 
 <sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
-<main><dc-import name="CartPage" lines="{{ cartLines }}" count="{{ cartCount }}" subtotal-label="{{ subtotalLabel }}" related="{{ cartRelated }}" on-continue="{{ goShopAll }}" on-shop="{{ goShopAll }}" hint-size="100%,1400px"></dc-import></main>
+<main><dc-import name="CartPage" lines="{{ cartLines }}" count="{{ cartCount }}" subtotal-label="{{ subtotalLabel }}" related="{{ cartRelated }}" on-continue="{{ goShopAll }}" on-shop="{{ goShopAll }}" on-checkout="{{ goCheckout }}" hint-size="100%,1400px"></dc-import></main>
+</sc-if>
+
+<sc-if value="{{ isCheckout }}" hint-placeholder-val="{{ false }}">
+<main><dc-import name="CheckoutPage" lines="{{ cartLines }}" totals="{{ checkoutTotals }}" config="{{ checkoutConfig }}" on-placed="{{ onPlaced }}" on-back="{{ goCart }}" on-shop="{{ goShopAll }}" hint-size="100%,1600px"></dc-import></main>
 </sc-if>
 
 <dc-import name="SiteFooter" links="{{ footerLinks }}" on-custom="{{ goCustom }}" on-about="{{ goAbout }}" on-cart="{{ goCart }}" on-subscribe="{{ onSubscribe }}" hint-size="100%,420px"></dc-import>
@@ -412,7 +416,7 @@ class Component extends DCLogic {
         const fix = (m) => Object.assign({}, m, { fit: 'contain', bg: '#0b0603' });
         return Object.assign(p, { media: fix(p.media), gallery: p.gallery.map(fix) });
       })()
-    ].sort((a, b) => (b.ready ? 1 : 0) - (a.ready ? 1 : 0)); // ready-made first (stable), so "Featured" leads with them
+    ].sort((a, b) => ((b.ready ? 1 : 0) + (b.id === 'poster-gta-vi-furry-ban' ? 1 : 0)) - ((a.ready ? 1 : 0) + (a.id === 'poster-gta-vi-furry-ban' ? 1 : 0))); // ready-made first (stable), so "Featured" leads with them
   }
 
   money(c) { return '$' + (c / 100).toFixed(2); }
@@ -528,7 +532,7 @@ class Component extends DCLogic {
     const onCommission = () => go({ view: 'custom' });
 
     // Home page ready-made strip: curated order. The Make Fur, Not War poster is deliberately left off the home page (still in the shop).
-    const HOME_READY = ['pawtagonia-tee', 'furrberry-tee', 'zerofox-tee', 'zerofox-90s-tee', 'poster-gta-vi-furry-ban', 'poster-i-want-you'];
+    const HOME_READY = ['poster-gta-vi-furry-ban', 'pawtagonia-tee', 'furrberry-tee', 'zerofox-tee', 'zerofox-90s-tee', 'poster-i-want-you'];
     const readyCards = HOME_READY.map((id) => byId[id]).filter(Boolean).map(toCard);
     const tiles = ['baseball-jersey', 'pullover-hoodie', 'snapback'].map((id) => byId[id]).filter(Boolean).map(toCard);
 
@@ -587,7 +591,8 @@ class Component extends DCLogic {
       .concat(s.products.filter((x) => p && x.id !== p.id && x.category !== p.category)).slice(0, 4).map(toCard);
 
     // cart
-    let subtotal = 0, count = 0;
+    let subtotal = 0, count = 0, readyCents = 0, customCents = 0, customCount = 0;
+    const DEPOSIT = 2500;
     const cartLines = [];
     s.cart.forEach((l) => {
       const p = byId[l.productId];
@@ -596,8 +601,13 @@ class Component extends DCLogic {
       const color = p.colors.find((c) => c.id === v.colorId);
       const size = p.sizes.find((z) => z.id === v.sizeId);
       subtotal += v.priceCents * l.qty; count += l.qty;
+      const isCustomLine = !p.ready;
+      if (isCustomLine) { customCents += v.priceCents * l.qty; customCount += l.qty; } else readyCents += v.priceCents * l.qty;
       cartLines.push(Object.assign({
         lineId: l.lineId, name: p.name, qty: l.qty,
+        custom: isCustomLine,
+        kindLabel: isCustomLine ? 'Custom: $25 deposit per piece now' : 'Ready-made: paid in full',
+        dueLabel: money(isCustomLine ? DEPOSIT * l.qty : v.priceCents * l.qty),
         variantLabel: (p.colors.length > 1 && color ? 'Color: ' + color.label + '  |  ' : '') + p.sizeNoun + ': ' + (size ? size.label : ''),
         unitLabel: money(v.priceCents) + ' each', totalLabel: money(v.priceCents * l.qty),
         notes: '', hasNotes: false, canDec: l.qty > 1,
@@ -622,7 +632,15 @@ class Component extends DCLogic {
       enterFurry: () => this.enterFurry(),
       exitFurry: () => this.exitFurry(),
       isHome: s.view === 'home', isShop: s.view === 'shop', isProduct: s.view === 'product' && !!cur,
-      isCustom: s.view === 'custom', isCart: s.view === 'cart',
+      isCustom: s.view === 'custom', isCart: s.view === 'cart', isCheckout: s.view === 'checkout',
+      goCheckout: () => go({ view: 'checkout', cartOpen: false }, { instant: true }),
+      onPlaced: () => this.commitCart([], false),
+      // EDIT THESE: payment handles + order delivery. Leave endpoint empty until a form service is set up.
+      checkoutConfig: { venmo: '@kokurothewolf', cashapp: '$kokurothewolf', email: '', endpoint: 'https://formspree.io/f/mppdgrba', accessKey: '' },
+      checkoutTotals: (() => {
+        const dep = DEPOSIT * customCount;
+        return { readyCents, customCount, readyLabel: money(readyCents), depositLabel: money(dep), dueLabel: money(readyCents + dep), balanceLabel: money(Math.max(0, customCents - dep)) };
+      })(),
       activeNav, cartCount: count,
       // navigation
       goHome, goShopAll: goShop('all'), goCustom: () => go({ view: 'custom' }), goAbout,

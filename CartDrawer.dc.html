@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .kcw-scrim{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.62)}
@@ -61,7 +61,7 @@ body{margin:0}
 <aside class="kcw-panel" role="dialog" aria-modal="true" aria-labelledby="kcw-h">
 <div class="kcw-head">
 <h2 id="kcw-h" class="kcw-title">Your cart <span>({{ count }})</span></h2>
-<button class="kcw-x" onClick="{{ onClose }}" aria-label="Close cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"></path></svg></button>
+<button class="kcw-x" onClick="{{ onClose }}" aria-label="Close cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
 </div>
 <div class="kcw-list">
 <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
@@ -79,13 +79,13 @@ body{margin:0}
 </button>
 <div>
 <h3 class="kcw-name"><button onClick="{{ l.open }}">{{ l.name }}</button></h3>
-<p class="kcw-meta">{{ l.variantLabel }} · {{ l.unitLabel }}</p>
+<p class="kcw-meta">{{ l.variantLabel }} &middot; {{ l.unitLabel }}</p>
 <sc-if value="{{ l.hasNotes }}" hint-placeholder-val="{{ false }}"><p class="kcw-notes">{{ l.notes }}</p></sc-if>
 <div class="kcw-ctl">
 <div class="kcw-step" role="group" aria-label="Quantity for {{ l.name }}">
-<button onClick="{{ l.dec }}" disabled="{{ l.decDisabled }}" aria-label="Decrease quantity"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<button onClick="{{ l.dec }}" disabled="{{ l.decDisabled }}" aria-label="Decrease quantity"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
 <output aria-live="polite">{{ l.qty }}</output>
-<button onClick="{{ l.inc }}" aria-label="Increase quantity"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<button onClick="{{ l.inc }}" aria-label="Increase quantity"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
 <span class="kcw-total">{{ l.totalLabel }}</span>
 </div>
