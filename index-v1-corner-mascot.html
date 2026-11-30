@@ -1,0 +1,2516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kokuro Customs — Custom Fursona Merch (you know you want it)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Lilita+One&family=Outfit:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     KOKURO CUSTOMS — "Con Floor Pop" theme
+     Cream paper + neo-brutalist offset shadows + chunky rounded type.
+     Palettes are swap-able via data-palette on <html>.
+     ============================================================ */
+  :root {
+    /* Coral Pop (default) — warm cream paper + coral/teal/sun */
+    --bg:           #FFF1D6;
+    --bg-deep:      #FCE4B6;
+    --paper:        #FFFFFF;
+    --paper-2:      #FFF8EC;
+    --ink:          #1A130E;
+    --ink-soft:     #4A3A2E;
+    --ink-mute:     #8A7868;
+    --line:         #1A130E;
+    --line-soft:    rgba(26,19,14,0.12);
+
+    --primary:      #FF4D4D;     /* coral */
+    --primary-deep: #D93636;
+    --primary-soft: #FFD8D8;
+    --secondary:   #1FBFB8;      /* teal */
+    --secondary-deep: #0B948D;
+    --accent:      #FFC93C;      /* sun yellow */
+    --accent-2:    #6B3FA0;      /* plum */
+    --accent-3:    #FF8FB1;      /* bubblegum pink */
+    --success:     #2EBD5C;
+
+    --radius-sm:    8px;
+    --radius:       16px;
+    --radius-lg:    22px;
+    --shadow:       4px 4px 0 var(--ink);
+    --shadow-lg:    6px 6px 0 var(--ink);
+    --shadow-xl:    10px 10px 0 var(--ink);
+    --border-w:     2.5px;
+
+    /* Wiggle/animation intensity (Tweaks-driven) */
+    --wiggle: 1;
+
+    /* Legacy aliases (kept so any in-page inline styles still resolve) */
+    --red: var(--primary);
+    --red-bright: var(--primary);
+    --red-dim: var(--primary-deep);
+    --black: var(--bg);
+    --card-bg: var(--paper);
+    --card-bg-hover: var(--paper-2);
+    --card-border: var(--ink);
+    --card-border-hover: var(--ink);
+    --text: var(--ink);
+    --text-muted: var(--ink-soft);
+    --text-dim: var(--ink-mute);
+    --stripe: transparent;
+    --gold: var(--accent);
+  }
+
+  /* Lavender Sunset */
+  html[data-palette="lavender"] {
+    --bg: #FFE9F1;
+    --bg-deep: #FCD4E2;
+    --primary: #6B3FA0;
+    --primary-deep: #4A2778;
+    --primary-soft: #E5D7F4;
+    --secondary: #FF6FA1;
+    --secondary-deep: #D9437E;
+    --accent: #FFD93D;
+    --accent-2: #1FBFB8;
+    --accent-3: #FF8FB1;
+  }
+
+  /* Forest Pop */
+  html[data-palette="forest"] {
+    --bg: #E8F7E5;
+    --bg-deep: #C8EDC1;
+    --primary: #0B948D;
+    --primary-deep: #06605C;
+    --primary-soft: #BFEAE7;
+    --secondary: #FF4D4D;
+    --secondary-deep: #D93636;
+    --accent: #FFC93C;
+    --accent-2: #6B3FA0;
+    --accent-3: #FF8FB1;
+  }
+
+  /* Dark mode (works for any palette — flip bg/ink, accents stay bright) */
+  html[data-theme="dark"] {
+    --bg:           #15110D;
+    --bg-deep:      #1F1812;
+    --paper:        #221B14;
+    --paper-2:      #2A2118;
+    --ink:          #FFF1D6;
+    --ink-soft:     #DBC8A7;
+    --ink-mute:     #998866;
+    --line:         #FFF1D6;
+    --line-soft:    rgba(255,241,214,0.15);
+    --shadow:       4px 4px 0 #000;
+    --shadow-lg:    6px 6px 0 #000;
+    --shadow-xl:    10px 10px 0 #000;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Outfit', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    /* Subtle scattered paw-print + cream-paper texture */
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'><g fill='%231A130E' fill-opacity='0.045'><ellipse cx='40' cy='70' rx='10' ry='13' transform='rotate(-18 40 70)'/><ellipse cx='22' cy='52' rx='5' ry='6'/><ellipse cx='58' cy='52' rx='5' ry='6'/><ellipse cx='28' cy='40' rx='4.5' ry='5.5'/><ellipse cx='52' cy='40' rx='4.5' ry='5.5'/><ellipse cx='200' cy='200' rx='10' ry='13' transform='rotate(14 200 200)'/><ellipse cx='182' cy='182' rx='5' ry='6'/><ellipse cx='218' cy='182' rx='5' ry='6'/><ellipse cx='188' cy='170' rx='4.5' ry='5.5'/><ellipse cx='212' cy='170' rx='4.5' ry='5.5'/></g></svg>");
+    background-attachment: fixed;
+  }
+  body::before {
+    /* warm radial vignette for paper feel */
+    content: '';
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background: radial-gradient(ellipse at top, transparent 30%, var(--bg-deep) 100%);
+    opacity: .5;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  ::selection { background: var(--primary); color: #fff; }
+  body > * { position: relative; z-index: 1; }
+
+  /* Display + body type ---------------------------------------- */
+  .display { font-family: 'Bagel Fat One', system-ui, sans-serif; font-weight: 400; letter-spacing: .005em; line-height: .95; }
+  .display-2 { font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; letter-spacing: .01em; }
+  .handwritten { font-family: 'Caveat', cursive; font-weight: 700; }
+
+  /* NAV ------------------------------------------------------- */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--bg);
+    border-bottom: var(--border-w) solid var(--ink);
+    padding: 0 1.25rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Bagel Fat One', system-ui, sans-serif;
+    font-size: 26px;
+    letter-spacing: .01em;
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: transform .15s;
+  }
+  .nav-logo:hover { transform: rotate(-2deg) scale(1.04); }
+  .nav-logo::before {
+    content: ''; width: 22px; height: 22px; flex-shrink: 0;
+    background: var(--primary);
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='black'><ellipse cx='50' cy='62' rx='22' ry='26'/><ellipse cx='22' cy='38' rx='10' ry='13' transform='rotate(-15 22 38)'/><ellipse cx='38' cy='22' rx='9' ry='12'/><ellipse cx='62' cy='22' rx='9' ry='12'/><ellipse cx='78' cy='38' rx='10' ry='13' transform='rotate(15 78 38)'/></g></svg>") center/contain no-repeat;
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='black'><ellipse cx='50' cy='62' rx='22' ry='26'/><ellipse cx='22' cy='38' rx='10' ry='13' transform='rotate(-15 22 38)'/><ellipse cx='38' cy='22' rx='9' ry='12'/><ellipse cx='62' cy='22' rx='9' ry='12'/><ellipse cx='78' cy='38' rx='10' ry='13' transform='rotate(15 78 38)'/></g></svg>") center/contain no-repeat;
+  }
+  .nav-logo span { color: var(--primary); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .cart-btn {
+    background: var(--paper);
+    border: var(--border-w) solid var(--ink);
+    color: var(--ink);
+    font-family: 'Lilita One', sans-serif;
+    font-size: 14px;
+    letter-spacing: .02em;
+    padding: 8px 16px;
+    border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s;
+    text-decoration: none;
+  }
+  .cart-btn:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+  .cart-btn:active { transform: translate(1px,1px); box-shadow: 1px 1px 0 var(--ink); }
+  .cart-count {
+    background: var(--primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 1px 8px;
+    min-width: 22px;
+    text-align: center;
+    border: 2px solid var(--ink);
+    font-family: 'Outfit', sans-serif;
+  }
+  .cart-count.zero { background: var(--paper-2); color: var(--ink-mute); }
+
+  /* GENERAL --------------------------------------------------- */
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* HERO ------------------------------------------------------ */
+  .hero {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 72px 1.5rem 56px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+  }
+  .hero::before, .hero::after {
+    content: ''; position: absolute; pointer-events: none;
+    width: 90px; height: 90px;
+    background: var(--accent);
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='black'><ellipse cx='50' cy='62' rx='22' ry='26'/><ellipse cx='22' cy='38' rx='10' ry='13' transform='rotate(-15 22 38)'/><ellipse cx='38' cy='22' rx='9' ry='12'/><ellipse cx='62' cy='22' rx='9' ry='12'/><ellipse cx='78' cy='38' rx='10' ry='13' transform='rotate(15 78 38)'/></g></svg>") center/contain no-repeat;
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='black'><ellipse cx='50' cy='62' rx='22' ry='26'/><ellipse cx='22' cy='38' rx='10' ry='13' transform='rotate(-15 22 38)'/><ellipse cx='38' cy='22' rx='9' ry='12'/><ellipse cx='62' cy='22' rx='9' ry='12'/><ellipse cx='78' cy='38' rx='10' ry='13' transform='rotate(15 78 38)'/></g></svg>") center/contain no-repeat;
+  }
+  .hero::before { top: 30px; left: 8px; transform: rotate(-22deg); opacity: .9; }
+  .hero::after  { bottom: 20px; left: 38%; width: 60px; height: 60px; background: var(--secondary); transform: rotate(28deg); opacity: .8; }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 13px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    background: var(--secondary);
+    color: var(--ink);
+    border: var(--border-w) solid var(--ink);
+    padding: 6px 14px;
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--ink);
+    margin-bottom: 22px;
+    transform: rotate(-2deg);
+    white-space: nowrap;
+  }
+  .hero-title {
+    font-family: 'Bagel Fat One', sans-serif;
+    font-size: clamp(60px, 9vw, 108px);
+    line-height: .92;
+    letter-spacing: -0.01em;
+    margin-bottom: 22px;
+    color: var(--ink);
+  }
+  .hero-title .accent-word {
+    display: inline-block;
+    color: #fff;
+    -webkit-text-stroke: 0;
+    background: var(--primary);
+    padding: 0 .18em .04em;
+    border: var(--border-w) solid var(--ink);
+    border-radius: 12px;
+    box-shadow: 6px 6px 0 var(--ink);
+    transform: rotate(-3deg);
+    margin-top: .08em;
+  }
+  .hero-body { font-size: 17px; color: var(--ink-soft); max-width: 480px; margin-bottom: 28px; line-height: 1.65; font-weight: 500; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 16px;
+    letter-spacing: .03em;
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: var(--border-w) solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s;
+    display: inline-block;
+    cursor: pointer;
+  }
+  .btn-primary:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+  .btn-primary:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn-primary:disabled { background: var(--paper-2); color: var(--ink-mute); box-shadow: 2px 2px 0 var(--ink); cursor: not-allowed; }
+  .btn-outline {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Lilita One', sans-serif;
+    font-size: 16px;
+    letter-spacing: .03em;
+    padding: 14px 24px;
+    border-radius: 999px;
+    border: var(--border-w) solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s;
+    display: inline-block;
+  }
+  .btn-outline:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); background: var(--accent); }
+  .btn-outline:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+
+  .hero-badge {
+    background: var(--accent);
+    border: var(--border-w) solid var(--ink);
+    border-radius: 22px;
+    padding: 26px 22px;
+    text-align: center;
+    min-width: 180px;
+    box-shadow: 6px 6px 0 var(--ink);
+    transform: rotate(4deg);
+    transition: transform .25s;
+    position: relative;
+  }
+  .hero-badge:hover { transform: rotate(-1deg) scale(1.03); }
+  .hero-badge::after {
+    /* peeled corner sticker accent */
+    content: 'YIP!';
+    position: absolute; top: -16px; right: -18px;
+    background: var(--primary); color: #fff;
+    font-family: 'Bagel Fat One', sans-serif; font-size: 16px;
+    padding: 6px 12px; border-radius: 999px;
+    border: var(--border-w) solid var(--ink);
+    transform: rotate(12deg);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .badge-num { font-family: 'Bagel Fat One', sans-serif; font-size: 56px; color: var(--ink); line-height: 1; display: block; }
+  .badge-label { font-family: 'Lilita One', sans-serif; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); margin-top: 4px; display: block; }
+  @media(max-width:600px) { .hero { grid-template-columns: 1fr; padding: 56px 1.25rem 40px; } .hero-badge { justify-self: start; } .hero::before { top: 12px; left: -8px; width: 70px; height: 70px; } }
+
+  /* TRUST BAR (marquee) --------------------------------------- */
+  .trust-bar {
+    background: var(--ink);
+    color: var(--bg);
+    border-top: var(--border-w) solid var(--ink);
+    border-bottom: var(--border-w) solid var(--ink);
+    overflow: hidden;
+    padding: 14px 0;
+    position: relative;
+  }
+  .trust-track {
+    display: flex; gap: 56px;
+    width: max-content;
+    animation: trust-scroll 38s linear infinite;
+  }
+  .trust-item { display: inline-flex; align-items: center; gap: 14px; font-family: 'Lilita One', sans-serif; font-size: 15px; letter-spacing: .04em; white-space: nowrap; }
+  .trust-item::before {
+    content: ''; width: 16px; height: 16px; display: inline-block;
+    background: var(--accent);
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='black'><ellipse cx='50' cy='62' rx='22' ry='26'/><ellipse cx='22' cy='38' rx='10' ry='13' transform='rotate(-15 22 38)'/><ellipse cx='38' cy='22' rx='9' ry='12'/><ellipse cx='62' cy='22' rx='9' ry='12'/><ellipse cx='78' cy='38' rx='10' ry='13' transform='rotate(15 78 38)'/></g></svg>") center/contain no-repeat;
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='black'><ellipse cx='50' cy='62' rx='22' ry='26'/><ellipse cx='22' cy='38' rx='10' ry='13' transform='rotate(-15 22 38)'/><ellipse cx='38' cy='22' rx='9' ry='12'/><ellipse cx='62' cy='22' rx='9' ry='12'/><ellipse cx='78' cy='38' rx='10' ry='13' transform='rotate(15 78 38)'/></g></svg>") center/contain no-repeat;
+  }
+  .trust-item:nth-child(3n)::before { background: var(--primary); }
+  .trust-item:nth-child(3n+1)::before { background: var(--secondary); }
+  @keyframes trust-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .trust-dot { display: none; }
+
+  /* QR FEATURE ------------------------------------------------ */
+  .qr-feature {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 3rem;
+    align-items: center;
+    background: var(--paper);
+    border: var(--border-w) solid var(--ink);
+    border-radius: 22px;
+    padding: 44px;
+    margin-bottom: 64px;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+  }
+  .qr-feature::before { content: ''; position: absolute; top: -1px; right: -1px; width: 0; height: 0; border: 30px solid transparent; border-top-color: var(--secondary); border-right-color: var(--secondary); border-top-right-radius: 22px; }
+  .qr-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; margin-bottom: 20px; }
+  .qr-link-item { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-soft); font-weight: 500; }
+  .qr-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); border: 1.5px solid var(--ink); flex-shrink: 0; }
+  .qr-link-item:nth-child(2n) .qr-dot { background: var(--secondary); }
+  .qr-link-item:nth-child(3n) .qr-dot { background: var(--accent); }
+  .qr-addon { font-family: 'Lilita One', sans-serif; font-size: 13px; color: var(--ink); background: var(--accent); border: var(--border-w) solid var(--ink); border-radius: 999px; padding: 8px 16px; display: inline-block; box-shadow: 3px 3px 0 var(--ink); transform: rotate(-1deg); }
+  .qr-addon strong { color: var(--primary-deep); }
+  .qr-visual { text-align: center; }
+  .qr-card { background: #fff; border-radius: 14px; padding: 18px; display: inline-block; margin-bottom: 12px; border: var(--border-w) solid var(--ink); box-shadow: var(--shadow); transform: rotate(3deg); }
+  .qr-mock { width: 110px; height: 110px; margin-bottom: 12px; }
+  .qr-grid { width: 100%; height: 100%; display: grid; grid-template-columns: repeat(11, 1fr); grid-template-rows: repeat(11, 1fr); gap: 1px; }
+  .qr-cell { border-radius: 1px; }
+  .qr-card-label { font-family: 'Lilita One', sans-serif; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #111; text-align: center; line-height: 1.2; margin-top: 4px; }
+  .qr-card-sub { font-size: 11px; color: #888; margin-top: 4px; font-family: 'Outfit', sans-serif; line-height: 1.3; }
+  .qr-arrow { font-family: 'Caveat', cursive; font-size: 20px; color: var(--ink-soft); transform: rotate(-3deg); display: inline-block; }
+  @media(max-width:700px) { .qr-feature { grid-template-columns: 1fr; padding: 28px; } .qr-visual { display: none; } }
+
+  /* SECTION --------------------------------------------------- */
+  .section { max-width: 1080px; margin: 0 auto; padding: 64px 1.5rem; position: relative; }
+  .section-label {
+    display: inline-block;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--accent);
+    border: var(--border-w) solid var(--ink);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    box-shadow: 2px 2px 0 var(--ink);
+    transform: rotate(-1.5deg);
+    white-space: nowrap;
+  }
+  .section-title { font-family: 'Bagel Fat One', sans-serif; font-size: clamp(40px, 5vw, 56px); letter-spacing: -.005em; margin-bottom: 8px; line-height: 1; color: var(--ink); }
+  .section-sub { font-size: 16px; color: var(--ink-soft); margin-bottom: 40px; font-weight: 500; }
+
+  /* FILTER TABS ---------------------------------------------- */
+  .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+  .tab {
+    font-family: 'Lilita One', sans-serif;
+    font-size: 13px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: var(--border-w) solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s, background .12s;
+    white-space: nowrap;
+  }
+  .tab:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); background: var(--accent); }
+  .tab.active { background: var(--primary); color: #fff; transform: translate(1px,1px); box-shadow: 2px 2px 0 var(--ink); }
+
+  /* PRODUCT GRID ---------------------------------------------- */
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+  .product-card {
+    background: var(--paper);
+    border: var(--border-w) solid var(--ink);
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    text-decoration: none; color: inherit;
+    box-shadow: var(--shadow);
+    transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s;
+    position: relative;
+  }
+  .product-card:nth-child(3n)   { transform: rotate(calc(.4deg * var(--wiggle))); }
+  .product-card:nth-child(3n+1) { transform: rotate(calc(-.6deg * var(--wiggle))); }
+  .product-card:nth-child(3n+2) { transform: rotate(calc(.2deg * var(--wiggle))); }
+  .product-card:hover { transform: translate(-3px,-5px) rotate(calc(-1.2deg * var(--wiggle))); box-shadow: 8px 10px 0 var(--ink); z-index: 2; }
+  .product-img { aspect-ratio: 1; background: var(--paper-2); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; border-bottom: var(--border-w) solid var(--ink); }
+  .product-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .product-img.blank { background: var(--paper-2); }
+  .product-img.blank::after { content: '?'; font-family: 'Bagel Fat One', sans-serif; font-size: 90px; color: var(--line-soft); }
+  .product-badge {
+    position: absolute; top: 10px; right: 10px;
+    font-family: 'Bagel Fat One', sans-serif; font-size: 12px;
+    letter-spacing: .02em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--primary); color: #fff;
+    border: var(--border-w) solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    transform: rotate(6deg);
+  }
+  .product-badge.preview { background: var(--paper); color: var(--ink-soft); }
+  .product-body { padding: 18px 18px 20px; flex: 1; display: flex; flex-direction: column; }
+  .product-cat { font-family: 'Lilita One', sans-serif; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); margin-bottom: 4px; }
+  .product-name { font-family: 'Bagel Fat One', sans-serif; font-size: 24px; letter-spacing: -.01em; margin-bottom: 8px; line-height: 1.05; color: var(--ink); }
+  .product-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.5; flex: 1; margin-bottom: 14px; font-weight: 500; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; margin-top: auto; border-top: 2px dashed var(--line-soft); }
+  .product-price { font-family: 'Bagel Fat One', sans-serif; font-size: 30px; color: var(--ink); }
+  .product-price sup { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700; vertical-align: super; line-height: 1; margin-right: 2px; }
+  .product-arrow { font-family: 'Lilita One', sans-serif; font-size: 12px; letter-spacing: .04em; color: var(--ink-soft); transition: color .15s, transform .15s; }
+  .product-card:hover .product-arrow { color: var(--primary); transform: translateX(4px); }
+  .hidden { display: none !important; }
+
+  /* PRODUCT DETAIL PAGE -------------------------------------- */
+  .breadcrumb { padding: 20px 1.5rem 0; max-width: 1080px; margin: 0 auto; font-family: 'Lilita One', sans-serif; font-size: 12px; letter-spacing: .04em; color: var(--ink-soft); text-transform: uppercase; }
+  .breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+  .breadcrumb a:hover { color: var(--primary); }
+  .breadcrumb-sep { margin: 0 10px; color: var(--ink-mute); }
+  .pdp { max-width: 1080px; margin: 0 auto; padding: 32px 1.5rem 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  @media(max-width:760px) { .pdp { grid-template-columns: 1fr; gap: 28px; } }
+  .pdp-imgs { position: sticky; top: 84px; align-self: start; }
+  .pdp-main-img { background: var(--paper); border: var(--border-w) solid var(--ink); border-radius: 18px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-bottom: 14px; position: relative; box-shadow: var(--shadow-lg); }
+  .pdp-main-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .pdp-main-img.blank { background: var(--paper-2); flex-direction: column; gap: 12px; }
+  .pdp-blank-icon { font-family: 'Bagel Fat One', sans-serif; font-size: 120px; color: var(--line-soft); line-height: 1; }
+  .pdp-blank-text { font-family: 'Lilita One', sans-serif; font-size: 12px; color: var(--ink-mute); letter-spacing: .1em; text-transform: uppercase; }
+  .pdp-thumbs { display: flex; gap: 10px; }
+  .pdp-thumb { background: var(--paper); border: var(--border-w) solid var(--ink); border-radius: 12px; aspect-ratio: 1; width: 72px; overflow: hidden; cursor: pointer; box-shadow: 2px 2px 0 var(--ink); transition: transform .12s; }
+  .pdp-thumb:hover { transform: translate(-1px,-1px); }
+  .pdp-thumb.active { background: var(--primary); }
+  .pdp-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .preview-tag { position: absolute; top: 14px; left: 14px; font-family: 'Lilita One', sans-serif; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; background: var(--accent); color: var(--ink); border: var(--border-w) solid var(--ink); padding: 5px 10px; border-radius: 999px; box-shadow: 2px 2px 0 var(--ink); }
+
+  .pdp-info-cat { font-family: 'Lilita One', sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); margin-bottom: 10px; }
+  .pdp-name { font-family: 'Bagel Fat One', sans-serif; font-size: clamp(38px, 5vw, 52px); letter-spacing: -.01em; line-height: 1; margin-bottom: 16px; color: var(--ink); }
+  .pdp-price { font-family: 'Bagel Fat One', sans-serif; font-size: 44px; color: var(--ink); margin-bottom: 6px; line-height: 1; }
+  .pdp-price sup { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 700; vertical-align: super; line-height: 1; margin-right: 2px; }
+  .pdp-price-note { font-size: 13px; color: var(--ink-soft); margin-bottom: 24px; font-weight: 500; }
+  .pdp-desc { font-size: 15px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 24px; font-weight: 500; }
+  .pdp-section-h { font-family: 'Lilita One', sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); margin-bottom: 12px; padding-top: 20px; border-top: 2px dashed var(--line-soft); }
+  .pdp-features { list-style: none; padding: 0; margin-bottom: 18px; }
+  .pdp-features li { font-size: 14px; color: var(--ink-soft); padding: 5px 0 5px 24px; position: relative; font-weight: 500; }
+  .pdp-features li::before {
+    content: ''; position: absolute; left: 0; top: 8px; width: 14px; height: 14px;
+    background: var(--primary);
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='black'><ellipse cx='50' cy='62' rx='22' ry='26'/><ellipse cx='22' cy='38' rx='10' ry='13' transform='rotate(-15 22 38)'/><ellipse cx='38' cy='22' rx='9' ry='12'/><ellipse cx='62' cy='22' rx='9' ry='12'/><ellipse cx='78' cy='38' rx='10' ry='13' transform='rotate(15 78 38)'/></g></svg>") center/contain no-repeat;
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='black'><ellipse cx='50' cy='62' rx='22' ry='26'/><ellipse cx='22' cy='38' rx='10' ry='13' transform='rotate(-15 22 38)'/><ellipse cx='38' cy='22' rx='9' ry='12'/><ellipse cx='62' cy='22' rx='9' ry='12'/><ellipse cx='78' cy='38' rx='10' ry='13' transform='rotate(15 78 38)'/></g></svg>") center/contain no-repeat;
+  }
+  .pdp-features li:nth-child(2n)::before { background: var(--secondary); }
+  .pdp-features li:nth-child(3n)::before { background: var(--accent-2); }
+
+  /* SIZE CHART ----------------------------------------------- */
+  .size-chart { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; margin-bottom: 12px; border: var(--border-w) solid var(--ink); border-radius: 10px; overflow: hidden; }
+  .size-chart th, .size-chart td { padding: 8px 10px; text-align: center; }
+  .size-chart th { background: var(--ink); color: var(--bg); font-family: 'Lilita One', sans-serif; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+  .size-chart td { color: var(--ink-soft); font-weight: 500; border-top: 1.5px dashed var(--line-soft); }
+  .size-chart tr:first-child td { border-top: none; }
+  .size-note { font-family: 'Caveat', cursive; font-size: 16px; color: var(--ink-soft); margin-bottom: 20px; }
+
+  /* PDP FORM ------------------------------------------------- */
+  .pdp-form { background: var(--paper); border: var(--border-w) solid var(--ink); border-radius: 16px; padding: 22px; margin-top: 22px; box-shadow: var(--shadow); }
+  .pdp-form-title { font-family: 'Lilita One', sans-serif; font-size: 16px; letter-spacing: .02em; margin-bottom: 16px; color: var(--ink); }
+  .pdp-form-row { margin-bottom: 14px; }
+  .pdp-form-row:last-child { margin-bottom: 0; }
+  .pdp-label { display: block; font-family: 'Lilita One', sans-serif; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+  .pdp-label .req { color: var(--primary); }
+  .pdp-input, .pdp-select, .pdp-textarea {
+    width: 100%;
+    background: var(--paper-2);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: box-shadow .15s, border-color .15s;
+  }
+  .pdp-input:focus, .pdp-select:focus, .pdp-textarea:focus { outline: none; box-shadow: 3px 3px 0 var(--primary); }
+  .pdp-textarea { resize: vertical; min-height: 80px; }
+  .pdp-helper { font-family: 'Caveat', cursive; font-size: 15px; color: var(--ink-soft); margin-top: 6px; }
+  .pdp-add-btn {
+    width: 100%; background: var(--primary); border: var(--border-w) solid var(--ink); color: #fff;
+    font-family: 'Bagel Fat One', sans-serif; font-size: 18px; letter-spacing: .02em;
+    padding: 16px; border-radius: 999px;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s, background .15s;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+  .pdp-add-btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+  .pdp-add-btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+  .pdp-add-btn.added { background: var(--success); }
+  .pdp-add-btn.added::before { content: '✓ '; }
+
+  /* CART PAGE ------------------------------------------------- */
+  .cart-page { max-width: 880px; margin: 0 auto; padding: 32px 1.5rem 60px; }
+  .cart-empty { text-align: center; padding: 60px 24px; background: var(--paper); border: var(--border-w) solid var(--ink); border-radius: 20px; box-shadow: var(--shadow-lg); }
+  .cart-empty-title { font-family: 'Bagel Fat One', sans-serif; font-size: 40px; letter-spacing: -.005em; margin-bottom: 12px; }
+  .cart-empty-sub { font-size: 15px; color: var(--ink-soft); margin-bottom: 24px; font-weight: 500; }
+  .cart-item { background: var(--paper); border: var(--border-w) solid var(--ink); border-radius: 16px; padding: 18px; margin-bottom: 14px; display: grid; grid-template-columns: 90px 1fr auto; gap: 18px; align-items: start; box-shadow: var(--shadow); }
+  @media(max-width:520px) { .cart-item { grid-template-columns: 70px 1fr; } .cart-item-price-col { grid-column: span 2; text-align: left; padding-top: 10px; border-top: 2px dashed var(--line-soft); margin-top: 6px; } }
+  .cart-item-img { background: var(--paper-2); border: 2px solid var(--ink); border-radius: 12px; aspect-ratio: 1; overflow: hidden; }
+  .cart-item-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .cart-item-img.blank { background: var(--paper-2); display: flex; align-items: center; justify-content: center; color: var(--line-soft); font-family: 'Bagel Fat One', sans-serif; font-size: 44px; }
+  .cart-item-name { font-family: 'Bagel Fat One', sans-serif; font-size: 24px; letter-spacing: -.005em; line-height: 1.05; margin-bottom: 6px; color: var(--ink); }
+  .cart-item-meta { font-family: 'Lilita One', sans-serif; font-size: 12px; letter-spacing: .04em; color: var(--ink-soft); margin-bottom: 8px; text-transform: uppercase; }
+  .cart-item-spec { font-size: 13px; color: var(--ink-soft); padding: 2px 0; font-weight: 500; }
+  .cart-item-spec strong { color: var(--ink); font-weight: 700; }
+  .cart-item-price-col { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .cart-item-price { font-family: 'Bagel Fat One', sans-serif; font-size: 28px; color: var(--ink); line-height: 1; }
+  .cart-item-actions { display: flex; gap: 10px; }
+  .cart-action-btn { font-family: 'Lilita One', sans-serif; font-size: 11px; color: var(--ink-soft); padding: 0; letter-spacing: .06em; text-transform: uppercase; }
+  .cart-action-btn:hover { color: var(--primary); }
+  .cart-action-btn.danger:hover { color: var(--primary-deep); }
+  .cart-totals { background: var(--accent); border: var(--border-w) solid var(--ink); border-radius: 16px; padding: 22px; margin-top: 22px; box-shadow: var(--shadow-lg); }
+  .total-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; color: var(--ink); font-weight: 500; }
+  .total-row.grand { font-family: 'Bagel Fat One', sans-serif; font-size: 24px; color: var(--ink); padding-top: 14px; border-top: 2.5px solid var(--ink); margin-top: 8px; font-weight: 400; }
+  .cart-actions-bar { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+
+  /* CHECKOUT ------------------------------------------------- */
+  .checkout-section { background: var(--paper); border: var(--border-w) solid var(--ink); border-radius: 16px; padding: 26px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .checkout-section-h { font-family: 'Bagel Fat One', sans-serif; font-size: 26px; letter-spacing: -.005em; margin-bottom: 6px; color: var(--ink); }
+  .checkout-section-sub { font-size: 14px; color: var(--ink-soft); margin-bottom: 20px; font-weight: 500; }
+  .field-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media(max-width:520px) { .field-grid-2 { grid-template-columns: 1fr; } }
+  .checkbox-row { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; cursor: pointer; }
+  .checkbox-row input[type=checkbox] { margin-top: 3px; flex-shrink: 0; accent-color: var(--primary); width: 18px; height: 18px; }
+  .checkbox-row span { font-size: 14px; color: var(--ink-soft); line-height: 1.6; font-weight: 500; }
+  .checkbox-row span strong { color: var(--ink); font-weight: 700; }
+  .file-drop { border: 2.5px dashed var(--ink); border-radius: 14px; padding: 28px 18px; text-align: center; background: var(--paper-2); transition: background .15s; cursor: pointer; }
+  .file-drop:hover { background: var(--accent); }
+  .file-drop input[type=file] { display: none; }
+  .file-drop-text { font-family: 'Lilita One', sans-serif; font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+  .file-drop-sub { font-family: 'Caveat', cursive; font-size: 15px; color: var(--ink-soft); }
+  .file-list { margin-top: 12px; }
+  .file-item { display: flex; justify-content: space-between; padding: 8px 12px; background: var(--paper-2); border: 2px solid var(--ink); border-radius: 8px; font-size: 13px; margin-bottom: 6px; align-items: center; font-weight: 500; }
+  .file-item-name { color: var(--ink); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file-remove { color: var(--primary); cursor: pointer; font-size: 16px; padding: 0 4px; font-weight: 700; }
+
+  /* HOW IT WORKS --------------------------------------------- */
+  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media(max-width: 700px) { .how-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media(max-width: 440px) { .how-grid { grid-template-columns: 1fr; } }
+  .how-step {
+    background: var(--paper);
+    border: var(--border-w) solid var(--ink);
+    border-radius: 18px;
+    padding: 26px 22px;
+    box-shadow: var(--shadow);
+    transition: transform .18s;
+    position: relative;
+  }
+  .how-step:nth-child(6n+1) { background: var(--paper); }
+  .how-step:nth-child(6n+2) { background: var(--primary-soft); }
+  .how-step:nth-child(6n+3) { background: var(--accent); }
+  .how-step:nth-child(6n+4) { background: var(--paper); transform: rotate(.4deg); }
+  .how-step:nth-child(6n+5) { background: var(--paper-2); transform: rotate(-.3deg); }
+  .how-step:nth-child(6n)   { background: var(--paper); }
+  .how-step:hover { transform: translate(-2px,-3px) rotate(0); box-shadow: var(--shadow-lg); }
+  .how-num {
+    font-family: 'Bagel Fat One', sans-serif;
+    font-size: 56px;
+    color: var(--primary);
+    line-height: 1;
+    margin-bottom: 12px;
+    display: inline-block;
+    -webkit-text-stroke: 2px var(--ink);
+    text-stroke: 2px var(--ink);
+  }
+  .how-step:nth-child(3n+2) .how-num { color: var(--secondary); }
+  .how-step:nth-child(3n+3) .how-num { color: var(--accent-2); }
+  .how-title { font-family: 'Lilita One', sans-serif; font-size: 17px; color: var(--ink); margin-bottom: 8px; letter-spacing: .005em; }
+  .how-body { font-size: 14px; color: var(--ink-soft); line-height: 1.6; font-weight: 500; }
+
+  /* FAQ ------------------------------------------------------ */
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  .faq-item { background: var(--paper); border: var(--border-w) solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); transition: transform .15s; }
+  .faq-item:hover { transform: translate(-1px,-1px); }
+  .faq-q { width: 100%; background: none; color: var(--ink); font-family: 'Lilita One', sans-serif; font-size: 16px; text-align: left; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; letter-spacing: .005em; }
+  .faq-q:hover { color: var(--primary); }
+  .faq-icon {
+    width: 30px; height: 30px;
+    background: var(--accent);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink); font-size: 18px; font-weight: 800;
+    transition: transform .25s, background .15s;
+    flex-shrink: 0;
+  }
+  .faq-a { display: none; padding: 0 22px 18px; font-size: 14px; color: var(--ink-soft); line-height: 1.7; font-weight: 500; }
+  .faq-item.open .faq-a { display: block; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--primary); color: #fff; }
+
+  /* FOOTER --------------------------------------------------- */
+  footer {
+    text-align: center;
+    padding: 36px 1.5rem 40px;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 13px;
+    color: var(--ink-soft);
+    border-top: var(--border-w) solid var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+    letter-spacing: .03em;
+  }
+  footer a { color: var(--accent); }
+  footer a:hover { color: var(--accent-3); }
+
+  /* SUCCESS PAGE --------------------------------------------- */
+  .success-page { max-width: 620px; margin: 0 auto; padding: 80px 1.5rem; text-align: center; }
+  .success-check {
+    width: 96px; height: 96px; border-radius: 50%;
+    background: var(--success);
+    border: var(--border-w) solid var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 28px;
+    color: #fff; font-family: 'Bagel Fat One', sans-serif; font-size: 50px;
+    box-shadow: var(--shadow-lg);
+    transform: rotate(-4deg);
+  }
+  .success-title { font-family: 'Bagel Fat One', sans-serif; font-size: 56px; letter-spacing: -.01em; margin-bottom: 14px; color: var(--ink); line-height: 1; }
+  .success-body { font-size: 16px; color: var(--ink-soft); line-height: 1.7; margin-bottom: 30px; font-weight: 500; }
+
+  /* PAYMENT BUTTONS ------------------------------------------ */
+  .payment-section { margin-top: 22px; }
+  .payment-title { font-family: 'Lilita One', sans-serif; font-size: 16px; color: var(--ink); margin-bottom: 6px; }
+  .payment-sub { font-size: 13px; color: var(--ink-soft); margin-bottom: 18px; line-height: 1.6; font-weight: 500; }
+  .payment-buttons { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
+  .pay-btn {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 20px; border-radius: 14px; border: var(--border-w) solid var(--ink);
+    font-family: 'Lilita One', sans-serif; font-size: 15px; letter-spacing: .02em;
+    text-decoration: none; box-shadow: var(--shadow);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .pay-btn:hover { transform: translate(-2px,-2px); box-shadow: var(--shadow-lg); }
+  .pay-btn:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--ink); }
+  .pay-btn-venmo { background: #008CFF; color: #fff; }
+  .pay-btn-cashapp { background: #00D632; color: #000; }
+  .pay-btn-left { display: flex; align-items: center; gap: 12px; }
+  .pay-btn-logo { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; flex-shrink: 0; border: 2px solid currentColor; }
+  .pay-btn-logo-venmo { background: rgba(255,255,255,0.2); color: #fff; }
+  .pay-btn-logo-cashapp { background: rgba(0,0,0,0.1); color: #000; }
+  .pay-btn-name { display: block; font-size: 15px; font-weight: 700; }
+  .pay-btn-handle { display: block; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 500; opacity: .8; margin-top: 1px; letter-spacing: 0; }
+  .pay-btn-amount { font-family: 'Bagel Fat One', sans-serif; font-size: 24px; letter-spacing: .02em; }
+  .pay-preferred { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; background: var(--accent); color: var(--ink); padding: 2px 8px; border-radius: 999px; border: 1.5px solid var(--ink); margin-left: 8px; vertical-align: middle; font-family: 'Outfit', sans-serif; }
+  .payment-divider { display: flex; align-items: center; gap: 12px; margin: 4px 0; }
+  .payment-divider span { font-family: 'Caveat', cursive; font-size: 16px; color: var(--ink-soft); white-space: nowrap; }
+  .payment-divider::before, .payment-divider::after { content: ''; flex: 1; height: 2px; background: var(--ink); border-radius: 2px; }
+  .txn-confirm { background: var(--paper-2); border: 2px solid var(--ink); border-radius: 12px; padding: 18px; margin-top: 6px; }
+  .txn-confirm-title { font-family: 'Lilita One', sans-serif; font-size: 12px; color: var(--ink-soft); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 12px; }
+  .txn-confirm-row { display: flex; gap: 10px; align-items: flex-end; }
+  .txn-confirm-row .pdp-form-row { flex: 1; margin-bottom: 0; }
+  .txn-check-btn { background: var(--paper); border: 2px solid var(--ink); color: var(--ink-soft); font-family: 'Lilita One', sans-serif; font-size: 12px; padding: 11px 14px; border-radius: 8px; white-space: nowrap; cursor: default; height: 44px; }
+  .txn-check-btn.verified { background: var(--success); border-color: var(--ink); color: #fff; }
+  .payment-note { font-family: 'Caveat', cursive; font-size: 15px; color: var(--ink-soft); margin-top: 12px; line-height: 1.5; }
+  .payment-note a { color: var(--ink); text-decoration: underline; }
+
+  /* CONFETTI / PAW BURST ------------------------------------- */
+  .paw-burst { position: fixed; pointer-events: none; z-index: 9999; width: 28px; height: 28px;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='black'><ellipse cx='50' cy='62' rx='22' ry='26'/><ellipse cx='22' cy='38' rx='10' ry='13' transform='rotate(-15 22 38)'/><ellipse cx='38' cy='22' rx='9' ry='12'/><ellipse cx='62' cy='22' rx='9' ry='12'/><ellipse cx='78' cy='38' rx='10' ry='13' transform='rotate(15 78 38)'/></g></svg>") center/contain no-repeat;
+            mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g fill='black'><ellipse cx='50' cy='62' rx='22' ry='26'/><ellipse cx='22' cy='38' rx='10' ry='13' transform='rotate(-15 22 38)'/><ellipse cx='38' cy='22' rx='9' ry='12'/><ellipse cx='62' cy='22' rx='9' ry='12'/><ellipse cx='78' cy='38' rx='10' ry='13' transform='rotate(15 78 38)'/></g></svg>") center/contain no-repeat;
+    animation: paw-fly .9s cubic-bezier(.34,1.4,.64,1) forwards;
+  }
+  @keyframes paw-fly {
+    0%   { opacity: 1; transform: translate(-50%,-50%) rotate(0) scale(.5); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx,0)), calc(-50% + var(--dy,0))) rotate(var(--r,180deg)) scale(1.2); }
+  }
+
+  /* TWEAKS PANEL --------------------------------------------- */
+  .tweaks-panel {
+    position: fixed; right: 18px; bottom: 18px; z-index: 9000;
+    background: var(--paper);
+    border: var(--border-w) solid var(--ink);
+    border-radius: 18px;
+    padding: 16px 18px 14px;
+    box-shadow: var(--shadow-lg);
+    width: 260px;
+    display: none;
+    font-family: 'Outfit', sans-serif;
+  }
+  .tweaks-panel.open { display: block; }
+  .tweaks-panel h3 { font-family: 'Bagel Fat One', sans-serif; font-size: 20px; margin-bottom: 12px; color: var(--ink); }
+  .tweak-group { margin-bottom: 14px; }
+  .tweak-group:last-child { margin-bottom: 0; }
+  .tweak-label { font-family: 'Lilita One', sans-serif; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 6px; }
+  .tweak-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tweak-chip {
+    font-family: 'Lilita One', sans-serif; font-size: 11px;
+    padding: 6px 12px; border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: var(--paper-2); color: var(--ink);
+    cursor: pointer; transition: all .12s;
+  }
+  .tweak-chip:hover { background: var(--accent); }
+  .tweak-chip.active { background: var(--primary); color: #fff; box-shadow: 2px 2px 0 var(--ink); }
+  .tweak-swatch { width: 32px; height: 32px; border-radius: 50%; border: 2.5px solid var(--ink); cursor: pointer; transition: transform .12s; padding: 0; flex-shrink: 0; }
+  .tweak-swatch:hover { transform: scale(1.1); }
+  .tweak-swatch.active { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink); }
+  .tweaks-close { position: absolute; top: 8px; right: 10px; font-size: 18px; color: var(--ink-soft); cursor: pointer; line-height: 1; }
+  .tweaks-close:hover { color: var(--primary); }
+
+  /* KOKURO MASCOT (shopping buddy) --------------------------- */
+  .kokuro-mascot {
+    position: fixed; bottom: 18px; left: 18px; z-index: 9500;
+    width: 140px; height: 140px;
+    cursor: pointer;
+    transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+    filter: drop-shadow(3px 4px 0 var(--ink));
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .kokuro-mascot img {
+    width: 100%; height: 100%; object-fit: contain;
+    pointer-events: none;
+    animation: kokuro-bob 3s ease-in-out infinite;
+  }
+  .kokuro-mascot:hover { transform: scale(1.05) rotate(-3deg); }
+  .kokuro-mascot.entering { animation: kokuro-enter .6s cubic-bezier(.34,1.6,.64,1); }
+  .kokuro-mascot.shake img { animation: kokuro-shake .45s cubic-bezier(.36,.07,.19,.97) !important; }
+  .kokuro-mascot.panic img { animation: kokuro-panic .15s linear infinite !important; }
+  @keyframes kokuro-enter {
+    0% { transform: translateY(180px) rotate(-25deg); opacity: 0; }
+    100% { transform: translateY(0) rotate(0); opacity: 1; }
+  }
+  @keyframes kokuro-bob {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-4px) rotate(1deg); }
+  }
+  @keyframes kokuro-shake {
+    10%, 90% { transform: translate(-2px, 0) rotate(-3deg); }
+    20%, 80% { transform: translate(3px, 0) rotate(3deg); }
+    30%, 50%, 70% { transform: translate(-6px, -2px) rotate(-6deg); }
+    40%, 60% { transform: translate(6px, 2px) rotate(6deg); }
+  }
+  @keyframes kokuro-panic {
+    0%   { transform: translate(-3px, -1px) rotate(-8deg) scale(1.05); }
+    25%  { transform: translate( 3px,  2px) rotate( 8deg) scale(0.97); }
+    50%  { transform: translate(-2px,  3px) rotate(-5deg) scale(1.04); }
+    75%  { transform: translate( 4px, -2px) rotate( 6deg) scale(0.96); }
+    100% { transform: translate(-3px, -1px) rotate(-8deg) scale(1.05); }
+  }
+
+  /* Bubble wobble in */
+  .kokuro-bubble.visible { animation: bubble-wobble .5s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes bubble-wobble {
+    0%   { transform: translateY(20px) rotate(-8deg) scale(.6); opacity: 0; }
+    60%  { transform: translateY(-4px) rotate(2deg) scale(1.08); opacity: 1; }
+    100% { transform: translateY(0) rotate(-2deg) scale(1); opacity: 1; }
+  }
+
+  /* Floating emoji bursts above the mascot */
+  .kok-emoji {
+    position: fixed; pointer-events: none; z-index: 9498;
+    user-select: none;
+    animation: kok-float 1.6s cubic-bezier(.34,1.2,.64,1) forwards;
+    filter: drop-shadow(1px 1px 0 var(--ink));
+  }
+  @keyframes kok-float {
+    0%   { transform: translate(0,0) rotate(0) scale(.4); opacity: 0; }
+    20%  { transform: translate(calc(var(--dx) * .3), calc(var(--dy) * .25)) rotate(calc(var(--r) * .3)) scale(1.2); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(.9); opacity: 0; }
+  }
+  .kokuro-bubble {
+    position: fixed; bottom: 175px; left: 18px; z-index: 9499;
+    background: var(--paper);
+    border: var(--border-w) solid var(--ink);
+    border-radius: 16px;
+    padding: 12px 16px;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    max-width: 240px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px) rotate(-2deg);
+    transition: opacity .25s, transform .25s;
+    line-height: 1.3;
+    letter-spacing: .005em;
+  }
+  .kokuro-bubble.visible { opacity: 1; transform: translateY(0) rotate(-2deg); }
+  .kokuro-bubble::before, .kokuro-bubble::after {
+    content: ''; position: absolute; left: 26px; bottom: -16px;
+    width: 0; height: 0;
+    border: 10px solid transparent;
+    border-top-color: var(--ink);
+    border-bottom: 0;
+  }
+  .kokuro-bubble::after {
+    bottom: -13px; border-top-color: var(--paper);
+  }
+  .kokuro-tag {
+    position: absolute; top: -10px; right: -10px;
+    background: var(--accent);
+    color: var(--ink);
+    font-family: 'Bagel Fat One', sans-serif;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    transform: rotate(8deg);
+    pointer-events: none;
+  }
+  .kokuro-mute-btn {
+    position: fixed; bottom: 160px; left: 22px; z-index: 9501;
+    width: 28px; height: 28px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 2px 2px 0 var(--ink);
+    opacity: 0; transition: opacity .2s;
+    color: var(--ink);
+  }
+  .kokuro-mascot-wrap:hover .kokuro-mute-btn { opacity: 1; }
+  @media(max-width:600px) {
+    .kokuro-mascot { width: 90px; height: 90px; bottom: 12px; left: 12px; }
+    .kokuro-bubble { bottom: 115px; left: 12px; font-size: 13px; max-width: 200px; padding: 10px 14px; }
+    .kokuro-mute-btn { bottom: 100px; left: 14px; }
+  }
+  .kokuro-mascot.hidden-mascot, .kokuro-bubble.hidden-mascot, .kokuro-mute-btn.hidden-mascot { display: none !important; }
+
+  /* SCATTERED STICKERS (page decoration) --------------------- */
+  .sticker {
+    position: absolute; pointer-events: none; z-index: 1;
+    filter: drop-shadow(2px 3px 0 var(--ink));
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .sticker img { width: 100%; height: 100%; display: block; }
+  .sticker.s-wink { top: 60px; right: 4%; width: 80px; height: 80px; transform: rotate(12deg); }
+  .sticker.s-cool { top: -28px; right: 80px; left: auto; width: 70px; height: 70px; transform: rotate(-14deg); }
+  .sticker.s-smirk { top: 30px; right: 8%; width: 96px; height: 96px; transform: rotate(8deg); }
+  .sticker.s-drool { bottom: -10px; right: -8px; width: 84px; height: 84px; transform: rotate(-8deg); }
+  .sticker.s-laughing { top: -32px; right: 8%; width: 90px; height: 90px; transform: rotate(14deg); }
+  .sticker.s-bliss { top: -28px; left: 6%; width: 88px; height: 88px; transform: rotate(-10deg); }
+  .sticker.s-thanks { bottom: -20px; left: 4%; width: 92px; height: 92px; transform: rotate(-8deg); }
+  @media(max-width:760px) { .sticker { display: none; } }
+
+  /* Hand-drawn scribble accents */
+  .scribble {
+    position: absolute; pointer-events: none;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 22px;
+    line-height: 1;
+    z-index: 2;
+  }
+  .scribble::after {
+    content: ''; display: block; height: 6px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 6'><path d='M2 4 Q 20 0, 40 4 T 80 4 T 118 4' stroke='%23FF4D4D' stroke-width='2.5' fill='none' stroke-linecap='round'/></svg>") repeat-x;
+    background-size: 80px 6px;
+    margin-top: 2px;
+  }
+
+  /* Slight chaos: secondary tag accent on hero subtitle word */
+  .hero-title em { font-style: normal; }
+
+  /* ROUTING */
+  .page { display: none; }
+  .page.active { display: block; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="/"><span>KOKURO</span> CUSTOMS</a>
+  <div class="nav-right">
+    <a class="cart-btn" href="/cart">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span>Cart</span>
+      <span class="cart-count zero" id="cartCount">0</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <span class="sticker s-wink"><img src="assets/mascot/wink.png" alt=""></span>
+    <div>
+      <div class="hero-eyebrow">· Custom Fursona Merch ·</div>
+      <h1 class="hero-title">Wear Your<br><span class="accent-word">Fursona.</span></h1>
+      <p class="hero-body">Fully custom clothing and accessories built around your fursona. Every piece is one-of-a-kind — your ref sheet, your colors, your character. Don't be shy.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})">Show Me the Goods 👀</button>
+        <button class="btn-outline" onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">How it Works</button>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <span class="badge-num">50K</span>
+      <span class="badge-label">Furry Followers</span>
+    </div>
+  </section>
+
+  <div class="trust-bar">
+    <div class="trust-track">
+      <div class="trust-item">Ships directly to you</div>
+      <div class="trust-item">$25 deposit · balance after approval</div>
+      <div class="trust-item">7–10 day turnaround</div>
+      <div class="trust-item">100% custom design</div>
+      <div class="trust-item">QR networking built in</div>
+      <div class="trust-item">Two free revisions</div>
+      <div class="trust-item">Ships directly to you</div>
+      <div class="trust-item">$25 deposit · balance after approval</div>
+      <div class="trust-item">7–10 day turnaround</div>
+      <div class="trust-item">100% custom design</div>
+      <div class="trust-item">QR networking built in</div>
+      <div class="trust-item">Two free revisions</div>
+    </div>
+  </div>
+
+
+  <section class="section">
+    <div class="qr-feature">
+      <span class="sticker s-cool"><img src="assets/mascot/cool.png" alt=""></span>
+      <div class="qr-feature-text">
+        <div class="section-label">Slide Into DMs IRL</div>
+        <h2 class="section-title" style="margin-bottom:14px">Your Fit <em>IS</em> Your Business Card</h2>
+        <p style="font-size:16px;color:var(--ink-soft);line-height:1.7;max-width:480px;margin-bottom:22px;font-weight:500">Every piece can include a custom QR code printed directly into the design — linking to your TikTok, Twitter/X, Telegram, Linktree, or anywhere else. Meet someone at a con, they scan your sleeve or chest, they're on your profile instantly.</p>
+        <div class="qr-links">
+          <div class="qr-link-item"><span class="qr-dot"></span>TikTok profile</div>
+          <div class="qr-link-item"><span class="qr-dot"></span>Twitter / X</div>
+          <div class="qr-link-item"><span class="qr-dot"></span>Telegram or Discord</div>
+          <div class="qr-link-item"><span class="qr-dot"></span>Linktree / Carrd</div>
+          <div class="qr-link-item"><span class="qr-dot"></span>FurAffinity</div>
+          <div class="qr-link-item"><span class="qr-dot"></span>Any URL you choose</div>
+        </div>
+        <div class="qr-addon">Add-on: <strong>Free</strong> &nbsp;·&nbsp; Just include your link at checkout</div>
+      </div>
+      <div class="qr-visual">
+        <div class="qr-card">
+          <div class="qr-mock"><div class="qr-grid" id="qrGrid"></div></div>
+          <div class="qr-card-label">Scan to connect</div>
+          <div class="qr-card-sub">Printed into your design</div>
+        </div>
+        <div class="qr-arrow">↑ Like the Kokuro jersey</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="products-section" style="padding-top:0;position:relative">
+    <span class="sticker s-drool" style="top:30px;right:6%"><img src="assets/mascot/drool.png" alt=""></span>
+    <div class="section-label">The Goods</div>
+    <h2 class="section-title">Pick Your Fit</h2>
+    <p class="section-sub">Click any item to spec it out. Sizes, jersey text, custom QR — all yours.</p>
+    <div class="filter-tabs" id="filterTabs"></div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section class="section" id="how-it-works" style="padding-top:0;position:relative">
+    <span class="sticker s-laughing" style="top:18px;right:2%"><img src="assets/mascot/laughing.png" alt=""></span>
+    <div class="section-label">The Process</div>
+    <h2 class="section-title">How This Goes Down</h2>
+    <p class="section-sub">From your ref sheet to your doorstep. No surprises.</p>
+    <div class="how-grid">
+      <div class="how-step"><div class="how-num">01</div><div class="how-title">Browse & build your cart</div><div class="how-body">Pick your items, choose sizes, and fill in jersey details. Add as many pieces as you want — your fursona details are collected once at checkout.</div></div>
+      <div class="how-step"><div class="how-num">02</div><div class="how-title">Submit & send $25 deposit</div><div class="how-body">Upload your ref sheet, fill in your fursona details, and pay the $25 design deposit via Venmo (@kokurothewolf) or Cash App ($kokurothewolf) right at checkout. This locks your slot.</div></div>
+      <div class="how-step"><div class="how-num">03</div><div class="how-title">I design your piece</div><div class="how-body">Once your deposit is confirmed I get to work. I'll send a full mockup within 3–5 business days via your preferred contact — email, Discord, TikTok, or Instagram DM.</div></div>
+      <div class="how-step"><div class="how-num">04</div><div class="how-title">Two rounds of revisions</div><div class="how-body">Not feeling it? Tell me what to change. Two full revision rounds are included free. I won't move forward until you're happy with the design.</div></div>
+      <div class="how-step"><div class="how-num">05</div><div class="how-title">Approve & pay balance</div><div class="how-body">Once you approve the final mockup, pay the remaining balance via Venmo or Cash App. Nothing goes to print until you've signed off and the balance is cleared.</div></div>
+      <div class="how-step"><div class="how-num">06</div><div class="how-title">Printed & shipped to you</div><div class="how-body">Your piece ships directly from the print studio to your door. I'll send your tracking number the moment it ships — usually arrives in 5–7 days.</div></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;position:relative">
+    <span class="sticker s-smirk" style="top:0px;right:0%"><img src="assets/mascot/smirk.png" alt=""></span>
+    <div class="section-label">Questions</div>
+    <h2 class="section-title">Yeah But Wait…</h2>
+    <p class="section-sub">If your question isn't here, DM me on TikTok or Insta. I bite. (Affectionately.)</p>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I add a QR code to my design? <span class="faq-icon">+</span></button><div class="faq-a">Yes — and it's free. Include the URL you want it to link to during checkout. The QR code gets designed into your piece (not slapped on top) so it looks intentional.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do I need an official ref sheet? <span class="faq-icon">+</span></button><div class="faq-a">No formal ref sheet required — but the more detail you give me, the better. At minimum, I need 2–3 images of your fursona showing main colors and markings, plus your character's name and any specific elements you want included.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How does payment work? <span class="faq-icon">+</span></button><div class="faq-a">A $25 non-refundable design deposit is due within 24 hours of submitting — this locks your slot and covers design time. Once you approve your mockup, you pay the remaining balance and the order goes to print. You never pay full price for something you haven't seen and approved.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I order multiple items? <span class="faq-icon">+</span></button><div class="faq-a">Yes — that's exactly what the cart is for. Add multiple items, customize each one, and submit them all at once. Bundles often save you money on shipping.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What if I don't like the design? <span class="faq-icon">+</span></button><div class="faq-a">Every commission includes two free revision rounds. If the mockup needs changes, just tell me what to adjust. Additional revisions after the second are $10 each. I won't print until you've approved.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you ship internationally? <span class="faq-icon">+</span></button><div class="faq-a">Yes — my print partner ships worldwide. International shipping varies by location. I'll let you know the shipping amount before you finalize.</div></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- PRODUCT DETAIL PAGE -->
+<div class="page" id="page-product">
+  <div class="breadcrumb">
+    <a href="/">Catalog</a>
+    <span class="breadcrumb-sep">/</span>
+    <span id="pdpBreadcrumb"></span>
+  </div>
+  <div class="pdp" id="pdpContent"></div>
+</div>
+
+<!-- CART PAGE -->
+<div class="page" id="page-cart">
+  <div class="breadcrumb">
+    <a href="/">Catalog</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>Your Commission</span>
+  </div>
+  <div class="cart-page" id="cartContent"></div>
+</div>
+
+<!-- CHECKOUT PAGE -->
+<div class="page" id="page-checkout">
+  <div class="breadcrumb">
+    <a href="/">Catalog</a>
+    <span class="breadcrumb-sep">/</span>
+    <a href="/cart">Your Commission</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>Checkout</span>
+  </div>
+  <div class="cart-page" id="checkoutContent"></div>
+</div>
+
+<!-- SUCCESS PAGE -->
+<div class="page" id="page-success">
+  <div class="success-page">
+    <div class="success-check">✓</div>
+    <h1 class="success-title">Awoo! Submitted.</h1>
+    <p class="success-body">Thank you! Your commission request has been received. I'll review everything and send a <strong>$25 design deposit link</strong> within 24 hours via your preferred contact method.<br><br>Once the deposit is paid, I'll get started on your design and send you a mockup within 3–5 business days. The remaining balance is only due after you approve the final design.</p>
+    <button class="btn-primary" onclick="navigate('home')">Back to Catalog</button>
+  </div>
+</div>
+
+<!-- KOKURO SHOPPING BUDDY (mood-changing mascot) -->
+<div class="kokuro-mascot-wrap">
+  <div class="kokuro-mascot entering" id="kokuroMascot" onclick="kokuroPoke()" title="Click me">
+    <img id="kokuroImg" src="assets/mascot/hi.png" alt="Kokuro the mascot">
+    <span class="kokuro-tag" id="kokuroTag">YO</span>
+  </div>
+  <div class="kokuro-bubble" id="kokuroBubble">Heyya! Look around. Take your time 🐾</div>
+  <button class="kokuro-mute-btn" id="kokuroMuteBtn" title="Hide Kokuro" onclick="kokuroToggle()">×</button>
+</div>
+
+<!-- TWEAKS PANEL -->
+<div class="tweaks-panel" id="tweaksPanel">
+  <span class="tweaks-close" onclick="closeTweaks()">×</span>
+  <h3>Tweaks 🎨</h3>
+  <div class="tweak-group">
+    <div class="tweak-label">Palette</div>
+    <div class="tweak-row">
+      <button class="tweak-swatch" data-palette="coral"    style="background:linear-gradient(135deg,#FFF1D6 50%,#FF4D4D 50%)" onclick="setPalette('coral')"></button>
+      <button class="tweak-swatch" data-palette="lavender" style="background:linear-gradient(135deg,#FFE9F1 50%,#6B3FA0 50%)" onclick="setPalette('lavender')"></button>
+      <button class="tweak-swatch" data-palette="forest"   style="background:linear-gradient(135deg,#E8F7E5 50%,#0B948D 50%)" onclick="setPalette('forest')"></button>
+    </div>
+  </div>
+  <div class="tweak-group">
+    <div class="tweak-label">Theme</div>
+    <div class="tweak-row">
+      <button class="tweak-chip" data-theme="light" onclick="setTheme('light')">Light</button>
+      <button class="tweak-chip" data-theme="dark"  onclick="setTheme('dark')">Dark</button>
+    </div>
+  </div>
+  <div class="tweak-group">
+    <div class="tweak-label">Wiggle</div>
+    <div class="tweak-row">
+      <button class="tweak-chip" data-wiggle="0" onclick="setWiggle(0)">Off</button>
+      <button class="tweak-chip" data-wiggle="1" onclick="setWiggle(1)">Normal</button>
+      <button class="tweak-chip" data-wiggle="2" onclick="setWiggle(2)">Chaos</button>
+    </div>
+  </div>
+  <div class="tweak-group">
+    <div class="tweak-label">Kokuro</div>
+    <div class="tweak-row">
+      <button class="tweak-chip" id="kokuroToggleChip" onclick="kokuroToggle()">Show</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ========== KOKURO MASCOT MOOD SYSTEM ==========
+const KOKURO_POSES = {
+  hi:        { img: 'assets/mascot/hi.png',        tag: 'YO' },
+  heythere:  { img: 'assets/mascot/heythere.png',  tag: '*WAG*' },
+  wink:      { img: 'assets/mascot/wink.png',      tag: ';)' },
+  smirk:     { img: 'assets/mascot/smirk.png',     tag: 'OOH' },
+  cool:      { img: 'assets/mascot/cool.png',      tag: '👍' },
+  blush:     { img: 'assets/mascot/blush.png',     tag: '<3' },
+  bliss:     { img: 'assets/mascot/bliss.png',     tag: 'YESSS' },
+  drool:     { img: 'assets/mascot/drool.png',     tag: 'GIMME' },
+  laughing:  { img: 'assets/mascot/laughing.png',  tag: 'LMAO' },
+  thanks:    { img: 'assets/mascot/thanks.png',    tag: 'TY!' },
+  lonely:    { img: 'assets/mascot/lonely.png',    tag: ':(' },
+  annoyed:   { img: 'assets/mascot/annoyed.png',   tag: 'HMPH' },
+  facepalm:  { img: 'assets/mascot/facepalm.png',  tag: 'BRUH' },
+  howdare:   { img: 'assets/mascot/howdare.png',   tag: '!!' },
+  scared:    { img: 'assets/mascot/scared.png',    tag: 'UH' },
+  sleep:     { img: 'assets/mascot/sleep.png',     tag: 'ZZZ' }
+};
+
+// Quip pools per context — pick at random (chaos mode �)
+const KOKURO_QUIPS = {
+  home_intro: [
+    "HEYYA WELCOME IN 🐺",
+    "oh em GEE a customer",
+    "sniff sniff… oh you smell EXPENSIVE",
+    "*tackles you with affection*",
+    "finally. someone with taste.",
+    "hi hi hi hi hi",
+    "PSST. look at this hoodie.",
+    "new mutual??"
+  ],
+  home_idle: [
+    "buy something. for me. 🥺",
+    "i'd wear all of these. simultaneously.",
+    "the hoodie is calling u",
+    "*tail thumping aggressively*",
+    "don't make me beg. i WILL beg.",
+    "u thought i'd shut up huh",
+    "add to cart add to cart add to cart",
+    "window shopping is also valid (😢)",
+    "have u considered: spending",
+    "i'm a brand mascot, not a saint",
+    "*paws at screen*",
+    "the boxers. trust me. THE BOXERS.",
+    "reminder: u look incredible today",
+    "if u leave i'm gonna sob 👍",
+    "awooooooo (purchase requested)",
+    "hey psst u dropped this → 💳"
+  ],
+  product_view: [
+    "OOOOH NICE",
+    "i would absolutely DEMOLISH that fit",
+    "*drools on the screen*",
+    "BUY IT BUY IT BUY IT",
+    "this would look INSANE on u",
+    "chef's kiss 🤌",
+    "big yes. yes from kokuro.",
+    "u + this = unstoppable",
+    "i'm sweating just looking",
+    "add 2. for me. 😄"
+  ],
+  product_jersey: [
+    "put ur @ on the back. influencer arc unlocked.",
+    "sleeve QR is SUCH a power move",
+    "number 69. nice.",
+    "jersey + ref sheet = fursona MULLET",
+    "this jersey has rizz. i said it."
+  ],
+  add_to_cart: [
+    "HELL YEAH BABYYYY 🔥🔥🔥",
+    "YES YES YES YES",
+    "good. good. GOOD.",
+    "now add another one. coward.",
+    "this is the best day of my LIFE",
+    "*tail wagging breaks the sound barrier*",
+    "ur my favorite. don't tell the others.",
+    "WE EATING TONIGHT",
+    "i'm gonna design the FUCK out of this",
+    "*screaming in joy*"
+  ],
+  cart_view: [
+    "lookin juicy in there 👀",
+    "is that ALL?? add more.",
+    "treat. your. self.",
+    "i can already see it on you",
+    "big main character energy"
+  ],
+  cart_big: [
+    "GIMME GIMME GIMME",
+    "🤤🤤🤤",
+    "u CRAZY. i love it.",
+    "big spender alert 🚨 🚨 🚨",
+    "i'm calling my therapist this is too much",
+    "add ONE MORE. just for the bit.",
+    "*staring at your cart like a steak*"
+  ],
+  cart_empty: [
+    "hellooooo? *whimper*",
+    "don't do me like this",
+    "the hoodie misses u",
+    "🥺 empty cart 🥺",
+    "this is fine. i'm fine. 😢"
+  ],
+  checkout: [
+    "DEEP BREATH. you got this.",
+    "worth every penny. trust the wolf.",
+    "i'm gonna make u look so good",
+    "don't chicken out NOW",
+    "big day for both of us 🐾",
+    "about to be the best $$ u spend this year"
+  ],
+  success: [
+    "THANK U THANK U THANK U 😭❤️",
+    "i'm crying happy tears",
+    "u just made a wolf so happy",
+    "DESIGNING NOW. STAY TUNED.",
+    "i love u (platonically) (mostly)"
+  ],
+  poke: [
+    "BONK",
+    "OW",
+    "hey stop",
+    "do that again",
+    "👀",
+    "i'll bite",
+    "pet me harder",
+    "ouchie >:(",
+    "oh u WANT something huh",
+    "*tail wag*"
+  ],
+  poke_spam: [
+    "OK OK OK STOP",
+    "HOW DARE YOU?!",
+    "i'm telling kokuro",
+    "BRO",
+    "AAAAAAA",
+    "this is harassment (i love it)",
+    "i'm dizzy",
+    "ENOUGH 😭",
+    "ok ur officially weird"
+  ],
+  intrusive: [
+    "do u ever just… buy stuff",
+    "the SHOES. think about the shoes.",
+    "random thought: jersey + boxers combo",
+    "*existential tail wag*",
+    "what if. hear me out. a tote bag.",
+    "i can SEE u not adding to cart",
+    "u know what would be CRAZY? two hoodies.",
+    "i had a dream about ur fursona last night",
+    "wait wait WAIT come back",
+    "✨ SHOP ✨",
+    "*intense eye contact*"
+  ],
+  events: [
+    "AWOOOOOOOOO",
+    "🐾 🐾 🐾",
+    "don't mind me just vibing",
+    "hi i'm still here",
+    "*runs in circles*",
+    "random fact: u look great today"
+  ]
+};
+
+let kokuroState = { hidden: false, currentContext: 'home_intro', idleTimer: null, hideBubbleTimer: null };
+
+function kokuroSetPose(poseKey) {
+  const pose = KOKURO_POSES[poseKey];
+  if (!pose) return;
+  const base = (typeof ASSET_BASE === 'string') ? ASSET_BASE : '/';
+  document.getElementById('kokuroImg').src = base + pose.img;
+  document.getElementById('kokuroTag').textContent = pose.tag;
+}
+
+function kokuroSay(text, durationMs) {
+  const b = document.getElementById('kokuroBubble');
+  if (!b) return;
+  b.textContent = text;
+  b.classList.add('visible');
+  clearTimeout(kokuroState.hideBubbleTimer);
+  kokuroState.hideBubbleTimer = setTimeout(() => b.classList.remove('visible'), durationMs || 4200);
+}
+
+function pickQuip(pool) {
+  const arr = KOKURO_QUIPS[pool];
+  if (!arr || !arr.length) return '';
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// Context-specific reactions
+const KOKURO_CONTEXTS = {
+  home_intro:    { pose: 'heythere', pool: 'home_intro' },
+  home_idle:     { pose: ['hi','wink','cool','smirk','blush'], pool: 'home_idle' },
+  product_view:  { pose: ['drool','smirk','blush'],  pool: 'product_view' },
+  product_jersey:{ pose: 'smirk',                    pool: 'product_jersey' },
+  add_to_cart:   { pose: ['bliss','thanks','cool'],  pool: 'add_to_cart' },
+  cart_view:     { pose: ['smirk','drool'],          pool: 'cart_view' },
+  cart_big:      { pose: 'drool',                    pool: 'cart_big' },
+  cart_empty:    { pose: 'lonely',                   pool: 'cart_empty' },
+  checkout:      { pose: ['scared','smirk','wink'],  pool: 'checkout' },
+  success:       { pose: ['bliss','thanks'],         pool: 'success' },
+  poke:          { pose: ['laughing','annoyed','howdare','facepalm','blush','wink'], pool: 'poke' }
+};
+
+function kokuroContext(ctxKey) {
+  const c = KOKURO_CONTEXTS[ctxKey];
+  if (!c) return;
+  kokuroState.currentContext = ctxKey;
+  const pose = Array.isArray(c.pose) ? c.pose[Math.floor(Math.random() * c.pose.length)] : c.pose;
+  kokuroSetPose(pose);
+  kokuroSay(pickQuip(c.pool));
+}
+
+function kokuroIdleLoop() {
+  clearInterval(kokuroState.idleTimer);
+  kokuroState.idleTimer = setInterval(() => {
+    // Don't interrupt if a bubble is visible
+    const b = document.getElementById('kokuroBubble');
+    if (b && b.classList.contains('visible')) return;
+    // 20% chance: intrusive thought (out of context)
+    if (Math.random() < 0.2) {
+      kokuroSetPose(['hi','wink','smirk','blush','annoyed','heythere'][Math.floor(Math.random()*6)]);
+      kokuroSay(pickQuip('intrusive'));
+      return;
+    }
+    // Pick a contextual idle ping based on the page
+    const path = location.pathname;
+    if (path === '/' || path === '') kokuroContext('home_idle');
+    else if (path.startsWith('/product/')) kokuroContext('product_view');
+    else if (path === '/cart' && cart && cart.length >= 3) kokuroContext('cart_big');
+    else if (path === '/cart' && cart && cart.length > 0) kokuroContext('cart_view');
+  }, 6500);
+
+  // Random ambient events: emoji bursts above the mascot
+  clearInterval(kokuroState.eventTimer);
+  kokuroState.eventTimer = setInterval(() => {
+    if (kokuroState.hidden) return;
+    if (Math.random() < 0.5) kokuroEmojiBurst();
+  }, 7000);
+}
+
+function kokuroEmojiBurst() {
+  const m = document.getElementById('kokuroMascot');
+  if (!m) return;
+  const rect = m.getBoundingClientRect();
+  const emojis = ['✨','💕','🐾','🔥','⭐','💥','💫','❤️','☠️','💯'];
+  const n = 3 + Math.floor(Math.random() * 4);
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('div');
+    e.className = 'kok-emoji';
+    e.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    e.style.left = (rect.left + rect.width / 2 + (Math.random() - 0.5) * 60) + 'px';
+    e.style.top  = (rect.top  + 20 + Math.random() * 20) + 'px';
+    e.style.setProperty('--dy', -(80 + Math.random() * 80) + 'px');
+    e.style.setProperty('--dx', ((Math.random() - 0.5) * 80) + 'px');
+    e.style.setProperty('--r',  ((Math.random() - 0.5) * 60) + 'deg');
+    e.style.fontSize = (20 + Math.random() * 14) + 'px';
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 1600);
+  }
+}
+
+let kokuroPokeCount = 0;
+let kokuroPokeResetTimer = null;
+function kokuroPoke() {
+  kokuroPokeCount++;
+  clearTimeout(kokuroPokeResetTimer);
+  kokuroPokeResetTimer = setTimeout(() => { kokuroPokeCount = 0; }, 1500);
+
+  const m = document.getElementById('kokuroMascot');
+  // Shake the mascot on every poke
+  m.classList.remove('shake');
+  void m.offsetWidth; // restart anim
+  m.classList.add('shake');
+
+  if (kokuroPokeCount >= 5) {
+    // Panic mode: rapid pose cycling + howdare + emoji storm + screen flash
+    kokuroSetPose('howdare');
+    kokuroSay(pickQuip('poke_spam'));
+    m.classList.add('panic');
+    kokuroEmojiBurst(); kokuroEmojiBurst();
+    setTimeout(() => { kokuroEmojiBurst(); kokuroSetPose('annoyed'); }, 350);
+    setTimeout(() => { kokuroEmojiBurst(); kokuroSetPose('howdare'); }, 700);
+    setTimeout(() => { kokuroEmojiBurst(); kokuroSetPose('laughing'); }, 1100);
+    setTimeout(() => { m.classList.remove('panic'); }, 1600);
+    kokuroPokeCount = 0;
+  } else if (kokuroPokeCount >= 3) {
+    kokuroSetPose(['howdare','annoyed','facepalm'][Math.floor(Math.random()*3)]);
+    kokuroSay(pickQuip('poke_spam'));
+    kokuroEmojiBurst();
+  } else {
+    kokuroContext('poke');
+    kokuroEmojiBurst();
+  }
+}
+
+function kokuroToggle() {
+  kokuroState.hidden = !kokuroState.hidden;
+  document.getElementById('kokuroMascot').classList.toggle('hidden-mascot', kokuroState.hidden);
+  document.getElementById('kokuroBubble').classList.toggle('hidden-mascot', kokuroState.hidden);
+  document.getElementById('kokuroMuteBtn').classList.toggle('hidden-mascot', kokuroState.hidden);
+  const chip = document.getElementById('kokuroToggleChip');
+  if (chip) chip.textContent = kokuroState.hidden ? 'Show' : 'Hide';
+  localStorage.setItem('kokuro_hidden', kokuroState.hidden ? '1' : '0');
+}
+
+// React to navigation + cart additions, and kick off initial state
+// (deferred so the main script's handleRoute/addToCart/cart/PRODUCTS exist)
+window.addEventListener('DOMContentLoaded', () => {
+  const _origHandleRoute = window.handleRoute;
+  if (typeof _origHandleRoute === 'function') {
+    window.handleRoute = function() {
+      _origHandleRoute();
+      const parts = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+      const page = parts[0] || 'home';
+      if (page === 'home') kokuroContext('home_intro');
+      else if (page === 'product' && parts[1]) {
+        const p = window.PRODUCTS && window.PRODUCTS.find(x => x.id === parts[1]);
+        if (p && typeof isJersey === 'function' && isJersey(p)) kokuroContext('product_jersey');
+        else kokuroContext('product_view');
+      } else if (page === 'cart') {
+        if (!cart || cart.length === 0) kokuroContext('cart_empty');
+        else if (cart.length >= 3) kokuroContext('cart_big');
+        else kokuroContext('cart_view');
+      } else if (page === 'checkout') kokuroContext('checkout');
+      else if (page === 'success') kokuroContext('success');
+    };
+  }
+
+  const _origAddToCart = window.addToCart;
+  if (typeof _origAddToCart === 'function') {
+    window.addToCart = function(productId) {
+      const before = (window.cart && window.cart.length) || 0;
+      _origAddToCart(productId);
+      if (window.cart && window.cart.length > before) {
+        kokuroContext('add_to_cart');
+        pawBurst(window.innerWidth / 2, window.innerHeight * 0.55);
+      }
+    };
+  }
+
+  // Kick off idle loop + initial context after entrance animation
+  kokuroIdleLoop();
+  setTimeout(() => kokuroContext('home_intro'), 700);
+});
+
+// ========== PAW BURST CONFETTI ==========
+function pawBurst(x, y) {
+  const colors = [
+    'var(--primary)', 'var(--secondary)', 'var(--accent)',
+    'var(--accent-2)', 'var(--accent-3)', 'var(--success)'
+  ];
+  const n = 16;
+  for (let i = 0; i < n; i++) {
+    const paw = document.createElement('div');
+    paw.className = 'paw-burst';
+    paw.style.left = x + 'px';
+    paw.style.top  = y + 'px';
+    paw.style.background = colors[i % colors.length];
+    const angle = (i / n) * Math.PI * 2 + (Math.random() - 0.5) * 0.4;
+    const dist  = 90 + Math.random() * 80;
+    paw.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+    paw.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+    paw.style.setProperty('--r', (Math.random() * 540 - 270) + 'deg');
+    paw.style.width = paw.style.height = (18 + Math.random() * 14) + 'px';
+    document.body.appendChild(paw);
+    setTimeout(() => paw.remove(), 1000);
+  }
+}
+
+// Listen for clicks on .pdp-add-btn to fire paw burst at click location
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.pdp-add-btn');
+  if (btn && !btn.classList.contains('added')) {
+    setTimeout(() => pawBurst(e.clientX, e.clientY), 100);
+  }
+});
+
+// ========== TWEAKS PANEL ==========
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "palette": "coral",
+  "theme": "light",
+  "wiggle": 1
+}/*EDITMODE-END*/;
+
+let tweaks = Object.assign({}, TWEAK_DEFAULTS);
+
+function applyTweaks() {
+  document.documentElement.setAttribute('data-palette', tweaks.palette);
+  document.documentElement.setAttribute('data-theme',   tweaks.theme);
+  document.documentElement.style.setProperty('--wiggle', tweaks.wiggle);
+  // Mark active chips/swatches
+  document.querySelectorAll('.tweak-swatch').forEach(b => b.classList.toggle('active', b.dataset.palette === tweaks.palette));
+  document.querySelectorAll('.tweak-chip[data-theme]').forEach(b => b.classList.toggle('active', b.dataset.theme === tweaks.theme));
+  document.querySelectorAll('.tweak-chip[data-wiggle]').forEach(b => b.classList.toggle('active', String(b.dataset.wiggle) === String(tweaks.wiggle)));
+}
+
+function setPalette(p) { tweaks.palette = p; persistTweaks(); applyTweaks(); }
+function setTheme(t)   { tweaks.theme = t;   persistTweaks(); applyTweaks(); }
+function setWiggle(w)  { tweaks.wiggle = Number(w); persistTweaks(); applyTweaks(); }
+function persistTweaks() {
+  localStorage.setItem('kokuro_tweaks', JSON.stringify(tweaks));
+  try { window.parent.postMessage({type: '__edit_mode_set_keys', edits: tweaks}, '*'); } catch(e) {}
+}
+
+function openTweaks()  { document.getElementById('tweaksPanel').classList.add('open'); }
+function closeTweaks() {
+  document.getElementById('tweaksPanel').classList.remove('open');
+  try { window.parent.postMessage({type: '__edit_mode_dismissed'}, '*'); } catch(e) {}
+}
+
+// Edit-mode bridge
+window.addEventListener('message', (e) => {
+  const t = e.data && e.data.type;
+  if (t === '__activate_edit_mode')   openTweaks();
+  if (t === '__deactivate_edit_mode') closeTweaks();
+});
+try { window.parent.postMessage({type: '__edit_mode_available'}, '*'); } catch(e) {}
+
+// Restore persisted tweaks
+try {
+  const saved = JSON.parse(localStorage.getItem('kokuro_tweaks') || 'null');
+  if (saved) tweaks = Object.assign(tweaks, saved);
+} catch(e) {}
+applyTweaks();
+
+// Restore mascot hidden state
+if (localStorage.getItem('kokuro_hidden') === '1') {
+  kokuroToggle();
+}
+
+// React to product card hover with quick mood blip
+document.addEventListener('mouseover', (e) => {
+  const card = e.target.closest('.product-card');
+  if (!card || card.dataset.kokHovered) return;
+  card.dataset.kokHovered = '1';
+  // Only blip if currently on home and bubble not already showing
+  const b = document.getElementById('kokuroBubble');
+  if (location.pathname !== '/' || (b && b.classList.contains('visible'))) return;
+  if (Math.random() < 0.35) kokuroContext('product_view');
+});
+
+</script>
+
+<footer>
+  <p>© 2026 Kokuro Customs · <a href="https://tiktok.com/@kokurothewolf">@kokurothewolf</a> · Fulfilled via Printful</p>
+</footer>
+
+<script>
+// ========== ASSET BASE ==========
+// In preview, the file is served under /v1/design/projects/<id>/serve/Kokuro%20Customs.html.
+// In production at kokurocustoms.com, it's index.html at origin root and SPA paths share that root.
+// Strip filename if present, else use '/'.
+const ASSET_BASE = location.pathname.endsWith('.html')
+  ? location.pathname.replace(/[^/]+$/, '')
+  : '/';
+
+// ========== PRODUCT DATA ==========
+const PRODUCTS = [{"id":"baseball-jersey","name":"Baseball Jersey","price":85,"category":"jersey","badge":null,"desc":"All-over sublimation print. Custom name, number, colors, and patches based on your fursona.","long_desc":"Our flagship piece. A button-front baseball jersey with full all-over sublimation printing means the entire jersey — front, back, sleeves, and side panels — becomes your canvas. Custom name across the chest, number on the back, sleeve patches, pinstripes, color blocking. The Kokuro jersey is the perfect example of what's possible.","features":["100% polyester sublimation fabric","Button-front athletic cut","Vibrant all-over print","Tagless interior","Machine washable cold"],"image":"assets/products/baseball-jersey.jpg","has_real_mockup":true,"mockup_back":"assets/products/baseball-jersey-back.jpg"},{"id":"hockey-jersey","name":"Hockey Jersey","price":95,"category":"jersey","badge":null,"desc":"Full sublimation hockey-cut jersey with lace-up collar.","long_desc":"Premium hockey-cut jersey with traditional lace-up collar. Custom name and number, shoulder patches, color-blocked yoke, and side striping. Looks just as good at a con as it does on the ice.","features":["Premium polyester construction","Traditional lace-up collar","Shoulder patch zones","Full color blocking","Machine washable cold"],"image":"assets/products/hockey-jersey.jpg","has_real_mockup":true},{"id":"basketball-jersey","name":"Basketball Jersey","price":75,"category":"jersey","badge":null,"desc":"Sleeveless sublimation jersey with custom name, number, and side panel design.","long_desc":"Sleeveless mesh basketball jersey with V-neck. Custom name across the chest, number on the back, side panel color blocking. Pairs perfectly with our matching athletic shorts for a full set.","features":["Lightweight mesh fabric","V-neck collar","Sleeveless athletic cut","Side panel zones","Machine washable cold"],"image":"assets/products/basketball-jersey.jpg","has_real_mockup":true},{"id":"unisex-tee","name":"Men's Crew Neck Tee","price":50,"category":"tops","badge":null,"desc":"All-over print cotton crew neck tee. Custom fursona graphic front and back.","long_desc":"Premium cotton crew neck tee with full all-over print. Your fursona design covers the whole garment. Soft and built for everyday wear.","features":["100% combed cotton","Crew neck","All-over sublimation print","Reinforced seams","Machine washable warm"],"image":"assets/products/unisex-tee.jpg","has_real_mockup":true},{"id":"tank-top","name":"Tank Top","price":45,"category":"tops","badge":null,"desc":"Lightweight sublimation tank with all-over design.","long_desc":"All-over print sublimation tank top. Great for warm weather, conventions, and athletic wear. Your full fursona design wraps around the entire garment.","features":["Lightweight polyester","All-over sublimation print","Athletic racerback option","Breathable construction","Machine washable cold"],"image":"assets/products/tank-top.jpg","has_real_mockup":true},{"id":"button-up","name":"Button-Up Shirt","price":70,"category":"tops","badge":null,"desc":"All-over print unisex button shirt. Custom fursona design front and back.","long_desc":"Casual button-up with full all-over sublimation. Show off your full fursona design front and back. Perfect for furry events where you want to look put-together but still on-theme.","features":["Polyester sublimation fabric","Classic collar and button placket","Short sleeve","All-over print front and back","Machine washable cold"],"image":"assets/products/button-up.jpg","has_real_mockup":true},{"id":"pullover-hoodie","name":"Pullover Hoodie","price":80,"category":"outerwear","badge":"Best Seller","desc":"Heavy recycled fleece pullover with double-lined hood and custom design.","long_desc":"Cozy fleece pullover hoodie with custom embroidered or sublimated design. Front kangaroo pocket, drawstring hood, and your fursona on a comfortable everyday staple.","features":["Recycled cotton-poly blend","Double-lined hood","Drop shoulders","Front kangaroo pocket","White or black drawstrings","Machine washable cold"],"image":"assets/products/pullover-hoodie.jpg","has_real_mockup":true,"mockup_back":"assets/products/pullover-hoodie-back.jpg"},{"id":"athletic-shorts","name":"Athletic Shorts","price":60,"category":"bottoms","badge":null,"desc":"Sublimation athletic shorts with custom design.","long_desc":"Lightweight athletic shorts with custom side panel and waistband design. Match with your basketball or baseball jersey for a full set. Drawstring waist and side pockets.","features":["Lightweight polyester","Drawstring elastic waist","Side pockets","All-over sublimation print","Machine washable cold"],"image":"assets/products/athletic-shorts.jpg","has_real_mockup":true},{"id":"joggers","name":"Wide-Leg Joggers","price":75,"category":"bottoms","badge":null,"desc":"All-over print wide-leg joggers. Relaxed oversized fit with full custom fursona design.","long_desc":"Wide-leg relaxed fit joggers with all-over sublimation print. Your fursona design covers the full garment. Drawstring waist, side pockets, and elastic cuffs.","features":["Polyester athletic fabric","Tapered fit with elastic cuffs","Side pockets","Drawstring waist","Machine washable cold"],"image":"assets/products/joggers.jpg","has_real_mockup":true},{"id":"track-pants","name":"Track Pants","price":70,"category":"bottoms","badge":null,"desc":"Full sublimation track pants with custom design.","long_desc":"Athletic track pants with custom side stripe, waistband design, and full fursona color scheme. Pairs perfectly with a matching jersey for a full athletic fit.","features":["Lightweight athletic polyester","Side pockets","Drawstring waist","Tapered ankle","Machine washable cold"],"image":"assets/products/track-pants.jpg","has_real_mockup":true},{"id":"snapback","name":"Snapback Cap","price":45,"category":"headwear","badge":null,"desc":"Structured flat-brim snapback with custom embroidery.","long_desc":"Structured flat-brim snapback with custom embroidered front panel featuring your fursona's icon, initials, or logo. Snap closure for adjustable fit.","features":["Structured 6-panel design","Flat brim","Snap closure","Custom embroidered front","Premium poly-cotton blend"],"image":"assets/products/snapback.jpg","has_real_mockup":true},{"id":"iphone-case","name":"MagSafe iPhone Case","price":45,"category":"accessories","badge":null,"desc":"Tough MagSafe case with full custom print. Fits most iPhone models.","long_desc":"Dual-layer tough case with MagSafe and full sublimation print. Drop-tested with raised camera bezel.","features":["MagSafe compatible","Dual-layer drop protection","Full sublimation print","Raised camera bezel","iPhone 13 through 16 series"],"image":"assets/products/iphone-case.jpg","has_real_mockup":true,"mockup_back":null},{"id":"samsung-case","name":"Samsung Tough Case","price":40,"category":"accessories","badge":null,"desc":"Tough dual-layer Samsung case with full custom print.","long_desc":"Dual-layer tough case with full sublimation print and precise cutouts. Drop-tested protection for most Galaxy models.","features":["Dual-layer construction","Full sublimation print","Precise cutouts","Raised camera bezel","Most Samsung Galaxy models"],"image":"assets/products/samsung-case.jpg","has_real_mockup":true,"mockup_back":null},{"id":"tote","name":"Tote Bag","price":40,"category":"accessories","badge":null,"desc":"Natural cotton tote with custom full-color print.","long_desc":"Heavy-duty natural cotton tote bag with custom full-color print. Perfect for furry meets, conventions, grocery runs, and carrying your daily essentials.","features":["100% cotton canvas","15\"x16\" carrying capacity","Reinforced handles","Single full-color print","Machine washable cold"],"image":"assets/products/tote.jpg","has_real_mockup":true},{"id":"patch","name":"Embroidered Patch","price":25,"category":"accessories","badge":null,"desc":"Custom embroidered patch with iron-on or sew-on backing.","long_desc":"Premium embroidered patch featuring your fursona or design element. Iron-on or sew-on backing. Add it to jackets, backpacks, vests anywhere.","features":["Premium thread embroidery","Iron-on or sew-on backing","Up to 4 inch diameter","Up to 8 colors","Packaged individually"],"image":"assets/products/patch.jpg","has_real_mockup":true},{"id":"tumbler","name":"Skinny Tumbler","price":45,"category":"drinkware","badge":null,"desc":"20oz stainless steel tumbler with full wrap design.","long_desc":"20oz stainless steel insulated tumbler with lid and metal straw. Full wrap custom sublimation print featuring your fursona. Keeps drinks cold for 24 hours or hot for 12.","features":["20oz capacity","Double-wall vacuum insulation","Stainless steel construction","Includes lid and metal straw","Full wrap sublimation print","Hand wash recommended"],"image":"assets/products/tumbler.jpg","has_real_mockup":true},{"id":"travel-mug","name":"Travel Mug","price":45,"category":"drinkware","badge":null,"desc":"25oz insulated travel mug with handle and custom print.","long_desc":"25oz stainless steel insulated travel mug with handle and clear sip lid. Full custom print with your fursona design. Keeps drinks hot or cold for hours. Great for commutes, cons, and everyday use.","features":["25oz capacity","Stainless steel insulated","Handle with comfortable grip","Clear sip lid","Custom sublimation print","Hand wash recommended"],"image":"assets/products/travel-mug.jpg","has_real_mockup":true,"mockup_back":null},{"id":"boxers","name":"Boxer Briefs","price":40,"category":"underwear","badge":"Best Seller","desc":"All-over print boxer briefs with custom fursona design.","long_desc":"All-over print boxer briefs with your fursona splashed across the entire garment — front, back, sides. Soft polyester-spandex blend with 4-way stretch and a branded waistband. Perfect for sleepwear, lounging, or just because.","features":["Polyester-spandex blend","All-over sublimation print","Branded waistband","4-way stretch","Machine washable cold"],"image":"assets/products/boxers.jpg","has_real_mockup":true,"mockup_back":"assets/products/boxers-back.jpg"},{"id":"bandana","name":"Bandana","price":30,"category":"accessories","badge":null,"desc":"Custom all-over print bandana.","long_desc":"Soft satin bandana with all-over custom print. Wear it as a headwrap, neck wrap, wrist tie, or accessory. Great standalone piece or part of a full fursona outfit. 22\"x22\".","features":["Soft satin polyester","22\"x22\" square","All-over sublimation print","Hemmed edges","Machine washable cold"],"image":"assets/products/bandana.jpg","has_real_mockup":true},{"id":"pin-buttons","name":"Pin Buttons","price":20,"category":"accessories","badge":null,"desc":"Set of 3 custom pin buttons featuring your fursona design.","long_desc":"Set of 3 custom full-color pin buttons in mix of sizes. Perfect for bags, lanyards, jackets, and trading at cons.","features":["Set of 3 buttons","Mix of 3 sizes","Full-color print","Safety pin backing","Durable mylar coating"],"image":"assets/products/pin-buttons.jpg","has_real_mockup":true,"mockup_back":null},{"id":"neck-gaiter","name":"Neck Gaiter","price":30,"category":"accessories","badge":null,"desc":"Custom all-over print neck gaiter. Wear as mask, headband, or neck wrap.","long_desc":"Stretchy all-over print neck gaiter with your fursona design. Wear as face covering, headband, or neck warmer. Con staple especially with snout and muzzle designs.","features":["Stretchy polyester","All-over sublimation print","Multiple wear styles","Seamless tubular construction","Machine washable cold"],"image":"assets/products/neck-gaiter.jpg","has_real_mockup":true,"mockup_back":null},{"id":"high-top-shoes","name":"Men's High-Top Canvas Shoes","price":95,"category":"footwear","badge":null,"desc":"Custom high-top canvas sneakers with all-over print of your fursona.","long_desc":"Walk in your fursona. High-top canvas shoes with custom all-over sublimation printing across both the inner and outer panels, plus the tongue. White rubber sole, metal eyelets, white laces. Designed to your ref sheet — colors, markings, claws, accents — all yours.","features":["Custom all-over print on canvas upper","Padded collar for ankle support","Metal eyelets, white laces","Vulcanized rubber sole","Men's US sizes 5–13"],"image":"assets/products/high-top-shoes.jpg","has_real_mockup":true},{"id":"pet-collar","name":"Pet Collar (Wink Wink)","price":30,"category":"pets","badge":"Top Tier","desc":"For your real-life four-legged companion. Or, you know. Whoever's wearing it.","long_desc":"Officially: a custom-printed adjustable collar for your IRL pet — cat, small dog, medium dog. We sublimate your fursona, your name, a matching design to your jersey, whatever you want, onto soft polyester webbing with a comfy black-lined interior, an adjustable buckle, and a D-ring for tags and a leash.\n\nUnofficially: we know our audience. We're not gonna ask what you're doing with it. Kokuro is a professional. Kokuro does not judge. Kokuro just designs really nice collars.","features":["Soft 100% polyester webbing with full-color sublimation","Black lining + padding (comfy for necks of all species)","Adjustable metal buckle, 1\" (2.54 cm) width","D-ring rated for a leash, tags, or… whatever you clip on it 👀","Three sizes: S, M, L — see chart for neck range","No questions asked. Truly. We will not ask."],"image":"assets/products/pet-collar.jpg","mockup_back":"assets/products/pet-collar-back.jpg","has_real_mockup":true}];
+
+const SIZE_CHARTS = {
+  apparel: {
+    headers: ['Size','Chest (in)','Length (in)','Sleeve (in)'],
+    rows: [['XS','32–34','27','7.5'],['S','35–37','28','8'],['M','38–40','29','8.5'],['L','41–43','30','9'],['XL','44–46','31','9.5'],['2XL','47–49','32','10'],['3XL','50–53','33','10.5'],['4XL','54–57','34','11']]
+  },
+  bottoms: {
+    headers: ['Size','Waist (in)','Hip (in)','Inseam (in)'],
+    rows: [['XS','27','35','30'],['S','29','37','30.5'],['M','31','39','31'],['L','33','41','31.5'],['XL','35','43','32'],['2XL','37','45','32.5'],['3XL','39','47','33']]
+  },
+  hat: {
+    headers: ['Size','Head Circumference (in)'],
+    rows: [['S/M','22–22.5'],['L/XL','22.75–23.5']]
+  },
+  fitted_hat: {
+    headers: ['Size','Head Circumference (in)'],
+    rows: [['S','21.5–22'],['M','22–22.5'],['L','22.5–23'],['XL','23–23.5']]
+  },
+  accessory: { headers: ['Size'], rows: [['One Size']] },
+  drinkware: { headers: ['Size'], rows: [['20oz Standard']] },
+  shoes: {
+    headers: ['US Size','EU Size','Foot Length (in)'],
+    rows: [['5','37.5','9.7'],['6','38.5','10.0'],['7','40','10.3'],['8','41','10.6'],['9','42.5','11.0'],['10','43.5','11.3'],['11','44.5','11.6'],['12','46','12.0'],['13','47','12.3']]
+  },
+  pet_collar: {
+    headers: ['Size','Neck (in)','Neck (cm)'],
+    rows: [['S','11.8–17.8','30–45'],['M','13.5–20.5','35–52'],['L','14.8–23.8','38–60']]
+  },
+  underwear: {
+    headers: ['Size','Waist (in)'],
+    rows: [['XS','26–28'],['S','28–30'],['M','30–32'],['L','32–34'],['XL','34–36'],['2XL','36–38'],['3XL','38–40']]
+  }
+};
+
+function getSizeChartType(p) {
+  if (p.category === 'jersey' || p.category === 'tops' || p.category === 'outerwear') return 'apparel';
+  if (p.category === 'bottoms') return 'bottoms';
+  if (p.category === 'underwear') return 'underwear';
+  if (p.category === 'drinkware') return 'drinkware';
+  if (p.category === 'headwear') {
+    if (p.id === 'fitted-cap') return 'fitted_hat';
+    return 'hat';
+  }
+  if (p.category === 'footwear') return 'shoes';
+  if (p.category === 'pets') return 'pet_collar';
+  return 'accessory';
+}
+
+function getSizesForChart(chartType) {
+  return SIZE_CHARTS[chartType].rows.map(r => r[0]);
+}
+
+function isJersey(p) { return p.category === 'jersey'; }
+function isApparel(p) { return ['jersey','tops','outerwear','bottoms','underwear'].includes(p.category); }
+function isHeadwear(p) { return p.category === 'headwear'; }
+
+// ========== STATE ==========
+let cart = JSON.parse(sessionStorage.getItem('kokuro_cart') || '[]');
+let currentFilter = 'all';
+
+function saveCart() {
+  sessionStorage.setItem('kokuro_cart', JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount() {
+  const count = cart.length;
+  const el = document.getElementById('cartCount');
+  el.textContent = count;
+  el.classList.toggle('zero', count === 0);
+}
+
+// ========== ROUTING (path-based, History API) ==========
+function pathFor(page, productId) {
+  if (page === 'home') return '/';
+  if (page === 'product' && productId) return '/product/' + productId;
+  return '/' + page;
+}
+
+function navigate(page, productId) {
+  const path = pathFor(page, productId);
+  if (path !== window.location.pathname) {
+    history.pushState({}, '', path);
+  }
+  handleRoute();
+}
+
+function handleRoute() {
+  const parts = window.location.pathname.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+  const page = parts[0] || 'home';
+  const id   = parts[1];
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+  if (page === 'product' && id) {
+    document.getElementById('page-product').classList.add('active');
+    renderProduct(id);
+  } else if (page === 'cart') {
+    document.getElementById('page-cart').classList.add('active');
+    renderCart();
+  } else if (page === 'checkout') {
+    if (cart.length === 0) { navigate('cart'); return; }
+    document.getElementById('page-checkout').classList.add('active');
+    renderCheckout();
+  } else if (page === 'success') {
+    document.getElementById('page-success').classList.add('active');
+    renderReceipt();
+  } else {
+    document.getElementById('page-home').classList.add('active');
+    renderHomeProducts();
+  }
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener('popstate', handleRoute);
+
+// Intercept clicks on internal links so right-click / middle-click still open new tabs,
+// but normal clicks use pushState instead of full page loads.
+document.addEventListener('click', function(e) {
+  const a = e.target.closest('a[href]');
+  if (!a) return;
+  const href = a.getAttribute('href');
+  if (!href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:') || a.target === '_blank') return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+  e.preventDefault();
+  if (href !== window.location.pathname) history.pushState({}, '', href);
+  handleRoute();
+});
+
+// ========== RENDERING ==========
+const CATEGORIES = [
+  { id: 'all', label: 'All' },
+  { id: 'jersey', label: 'Jerseys' },
+  { id: 'tops', label: 'Tops' },
+  { id: 'outerwear', label: 'Outerwear' },
+  { id: 'bottoms', label: 'Bottoms' },
+  { id: 'footwear', label: 'Footwear' },
+  { id: 'headwear', label: 'Headwear' },
+  { id: 'accessories', label: 'Accessories' },
+  { id: 'drinkware', label: 'Drinkware' },
+  { id: 'underwear', label: 'Underwear' },
+  { id: 'pets', label: 'For Your Pet' }
+];
+
+function renderHomeProducts() {
+  // Filter tabs
+  const tabs = document.getElementById('filterTabs');
+  tabs.innerHTML = CATEGORIES.map(c =>
+    `<button class="tab ${currentFilter === c.id ? 'active' : ''}" onclick="setFilter('${c.id}')">${c.label}</button>`
+  ).join('');
+
+  // Sort: badged best-sellers first, then real mockups, then by price desc
+  const sorted = [...PRODUCTS].sort((a, b) => {
+    const aBadge = a.badge ? 1 : 0;
+    const bBadge = b.badge ? 1 : 0;
+    if (aBadge !== bBadge) return bBadge - aBadge;
+    if (a.has_real_mockup !== b.has_real_mockup) return b.has_real_mockup - a.has_real_mockup;
+    return b.price - a.price;
+  });
+
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = sorted.map(p => {
+    if (currentFilter !== 'all' && p.category !== currentFilter && !(currentFilter === 'accessories' && p.category === 'accessories')) {
+      // Special filter logic for the broader matches handled below
+    }
+    return renderProductCard(p);
+  }).join('');
+
+  // Apply filter
+  applyFilter();
+}
+
+function setFilter(cat) {
+  currentFilter = cat;
+  renderHomeProducts();
+}
+
+function applyFilter() {
+  document.querySelectorAll('#productGrid .product-card').forEach(card => {
+    const cat = card.dataset.cat;
+    card.classList.toggle('hidden', currentFilter !== 'all' && cat !== currentFilter);
+  });
+}
+
+function renderProductCard(p) {
+  const imgHtml = p.image
+    ? `<div class="product-img"><img src="${ASSET_BASE}${p.image}" alt="${p.name}">${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}${!p.has_real_mockup ? `<span class="product-badge preview" style="top:auto;bottom:10px;right:10px">Sample Coming Soon</span>` : ''}</div>`
+    : `<div class="product-img blank">${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}<span class="product-badge preview" style="top:auto;bottom:10px;right:10px">Sample Coming Soon</span></div>`;
+
+  return `<a class="product-card" href="/product/${p.id}" data-cat="${p.category}">
+    ${imgHtml}
+    <div class="product-body">
+      <div class="product-cat">${getCategoryLabel(p.category)}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-desc">${p.desc}</div>
+      <div class="product-footer">
+        <div class="product-price"><sup>$</sup>${p.price}</div>
+        <span class="product-arrow">View Details →</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function getCategoryLabel(cat) {
+  const labels = { jersey: 'Jersey', tops: 'Tops', outerwear: 'Outerwear', bottoms: 'Bottoms', headwear: 'Headwear', accessories: 'Accessories', drinkware: 'Drinkware', underwear: 'Underwear' };
+  return labels[cat] || cat;
+}
+
+// ========== PRODUCT DETAIL PAGE ==========
+function renderProduct(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) { navigate('home'); return; }
+
+  document.getElementById('pdpBreadcrumb').textContent = p.name;
+
+  const sizeChart = SIZE_CHARTS[getSizeChartType(p)];
+  const sizes = sizeChart.rows.map(r => r[0]);
+
+  const mainImg = p.image
+    ? `<div class="pdp-main-img">${!p.has_real_mockup ? '<span class="preview-tag">Stock Photo · Sample Coming Soon</span>' : ''}<img src="${ASSET_BASE}${p.image}" alt="${p.name}"></div>`
+    : `<div class="pdp-main-img blank"><span class="pdp-blank-icon">?</span><span class="pdp-blank-text">Sample Coming Soon</span></div>`;
+
+  const backImg = p.mockup_back
+    ? `<div class="pdp-thumb" onclick="swapPdpImg(this, '${p.mockup_back ? 'back' : ''}', '${p.id}')"><img src="${ASSET_BASE}${p.mockup_back}" alt="Back"></div>`
+    : '';
+
+  const sizeChartHtml = `<table class="size-chart">
+    <thead><tr>${sizeChart.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+    <tbody>${sizeChart.rows.map(row => `<tr>${row.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table>
+  <div class="size-note">Measurements are body measurements, not garment. Order one size up if between sizes.</div>`;
+
+  // Build form
+  let formFields = `<div class="pdp-form-row">
+    <label class="pdp-label">Size <span class="req">*</span></label>
+    <select class="pdp-select" id="pdpSize" required>
+      <option value="">Select size...</option>
+      ${sizes.map(s => `<option value="${s}">${s}</option>`).join('')}
+    </select>
+  </div>`;
+
+  if (p.id === 'phone-case') {
+    formFields = `<div class="pdp-form-row">
+      <label class="pdp-label">Phone Make & Model <span class="req">*</span></label>
+      <input type="text" class="pdp-input" id="pdpSize" placeholder="e.g. iPhone 15 Pro, Samsung Galaxy S24" required>
+    </div>`;
+  }
+
+  // Jersey-specific fields
+  if (isJersey(p)) {
+    formFields += `<div class="pdp-form-row">
+      <label class="pdp-label">Front Text / Name <span class="req">*</span></label>
+      <input type="text" class="pdp-input" id="pdpFrontText" placeholder="e.g. KOKURO" required>
+      <div class="pdp-helper">What goes across the chest</div>
+    </div>
+    <div class="pdp-form-row">
+      <label class="pdp-label">Back Text / Name</label>
+      <input type="text" class="pdp-input" id="pdpBackText" placeholder="Leave blank to match front">
+    </div>
+    <div class="pdp-form-row">
+      <label class="pdp-label">Jersey Number</label>
+      <input type="text" class="pdp-input" id="pdpNumber" placeholder="e.g. 621" maxlength="3">
+    </div>`;
+  }
+
+  formFields += `<div class="pdp-form-row">
+    <label class="pdp-label">Quantity</label>
+    <select class="pdp-select" id="pdpQty">
+      <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+    </select>
+  </div>
+  <div class="pdp-form-row">
+    <label class="pdp-label">Notes for this item</label>
+    <textarea class="pdp-textarea" id="pdpNotes" placeholder="Anything specific about THIS item — special placement, colors that should differ from your fursona's main palette, etc. Leave blank to use defaults at checkout."></textarea>
+    <div class="pdp-helper">Your fursona details (colors, ref sheet, etc.) are collected once at checkout and applied to all items. Use this for item-specific notes only.</div>
+  </div>`;
+
+  document.getElementById('pdpContent').innerHTML = `
+    <div class="pdp-imgs">
+      ${mainImg}
+      ${backImg ? `<div class="pdp-thumbs"><div class="pdp-thumb active"><img src="${ASSET_BASE}${p.image}" alt="Front"></div>${backImg}</div>` : ''}
+    </div>
+    <div class="pdp-info">
+      <div class="pdp-info-cat">${getCategoryLabel(p.category)}</div>
+      <h1 class="pdp-name">${p.name}</h1>
+      <div class="pdp-price"><sup>$</sup>${p.price}</div>
+      <div class="pdp-price-note">Includes custom design · Shipping calculated at checkout</div>
+      <p class="pdp-desc">${p.long_desc}</p>
+
+      <div class="pdp-section-h">What's included</div>
+      <ul class="pdp-features">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+
+      <div class="pdp-section-h">Size chart</div>
+      ${sizeChartHtml}
+
+      <div class="pdp-form">
+        <div class="pdp-form-title">Customize this item</div>
+        ${formFields}
+        <button class="pdp-add-btn" id="pdpAddBtn" onclick="addToCart('${p.id}')">Add to Commission</button>
+      </div>
+    </div>
+  `;
+}
+
+function swapPdpImg(thumb) {
+  document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+  const newImg = thumb.querySelector('img').src;
+  document.querySelector('.pdp-main-img img').src = newImg;
+}
+
+function addToCart(productId) {
+  const p = PRODUCTS.find(x => x.id === productId);
+  if (!p) return;
+
+  const sizeEl = document.getElementById('pdpSize');
+  const size = sizeEl.value;
+  if (!size) {
+    alert('Please select a size.');
+    sizeEl.focus();
+    return;
+  }
+
+  const item = {
+    id: Date.now() + Math.random(),
+    productId: p.id,
+    name: p.name,
+    price: p.price,
+    category: p.category,
+    size: size,
+    qty: parseInt(document.getElementById('pdpQty').value) || 1,
+    notes: document.getElementById('pdpNotes').value.trim()
+  };
+
+  if (isJersey(p)) {
+    item.frontText = document.getElementById('pdpFrontText').value.trim();
+    item.backText = document.getElementById('pdpBackText').value.trim();
+    item.number = document.getElementById('pdpNumber').value.trim();
+    if (!item.frontText) {
+      alert('Front text is required for jerseys.');
+      document.getElementById('pdpFrontText').focus();
+      return;
+    }
+  }
+
+  cart.push(item);
+  saveCart();
+
+  const btn = document.getElementById('pdpAddBtn');
+  btn.textContent = 'Added to Cart';
+  btn.classList.add('added');
+  setTimeout(() => navigate('cart'), 700);
+}
+
+// ========== CART ==========
+function renderCart() {
+  const c = document.getElementById('cartContent');
+  if (cart.length === 0) {
+    c.innerHTML = `<div class="cart-empty">
+      <div class="cart-empty-title">Your Commission is Empty</div>
+      <p class="cart-empty-sub">Browse the catalog and add items you'd like designed.</p>
+      <button class="btn-primary" onclick="navigate('home')">Browse Catalog</button>
+    </div>`;
+    return;
+  }
+
+  let subtotal = 0;
+  const itemsHtml = cart.map(item => {
+    const p = PRODUCTS.find(x => x.id === item.productId);
+    const lineTotal = item.price * item.qty;
+    subtotal += lineTotal;
+    const imgHtml = p && p.image
+      ? `<div class="cart-item-img"><img src="${ASSET_BASE}${p.image}" alt=""></div>`
+      : `<div class="cart-item-img blank">?</div>`;
+
+    let specs = `<div class="cart-item-spec"><strong>Size:</strong> ${item.size}</div>`;
+    if (item.frontText) specs += `<div class="cart-item-spec"><strong>Front:</strong> ${item.frontText}</div>`;
+    if (item.backText) specs += `<div class="cart-item-spec"><strong>Back:</strong> ${item.backText}</div>`;
+    if (item.number) specs += `<div class="cart-item-spec"><strong>Number:</strong> ${item.number}</div>`;
+    if (item.notes) specs += `<div class="cart-item-spec"><strong>Notes:</strong> ${item.notes}</div>`;
+
+    return `<div class="cart-item">
+      ${imgHtml}
+      <div>
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-meta">$${item.price} × ${item.qty}</div>
+        ${specs}
+        <div class="cart-item-actions">
+          <button class="cart-action-btn danger" onclick="removeFromCart(${item.id})">Remove</button>
+        </div>
+      </div>
+      <div class="cart-item-price-col">
+        <div class="cart-item-price">$${lineTotal}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  c.innerHTML = `<h1 style="font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.03em;margin-bottom:8px">Your Commission</h1>
+    <p style="font-size:14px;color:var(--text-muted);margin-bottom:24px">${cart.length} item${cart.length !== 1 ? 's' : ''} · Review before checkout</p>
+    ${itemsHtml}
+    <div class="cart-totals">
+      <div class="total-row"><span>Subtotal</span><span>$${ subtotal}</span></div>
+      <div class="total-row"><span>Sales tax (est. 8%)</span><span id="cartTaxAmt">$${(subtotal * 0.08).toFixed(2)}</span></div>
+      <div class="total-row"><span>Shipping</span><span>Calculated at fulfillment</span></div>
+      <div class="total-row grand"><span>Estimated Total</span><span>$${(subtotal * 1.08).toFixed(2)}</span></div>
+      <div class="total-row" style="color:var(--red-bright);font-weight:600"><span>Due today (deposit)</span><span>$25</span></div>
+      <div class="total-row" style="font-size:12px"><span>Due after mockup approval</span><span>$${Math.max(0,(subtotal * 1.08 - 25).toFixed(2))}</span></div>
+      <div style="font-size:11px;color:var(--text-dim);padding:8px 0;line-height:1.6">Tax is estimated at 8%. Exact amount calculated at fulfillment based on your state. International customers: tax not included — I'll reach out directly.</div>
+    </div>
+    <div class="cart-actions-bar">
+      <button class="btn-outline" onclick="navigate('home')">← Continue Shopping</button>
+      <button class="btn-primary" onclick="navigate('checkout')" style="flex:1">Proceed to Checkout →</button>
+    </div>`;
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveCart();
+  renderCart();
+}
+
+// ========== CHECKOUT ==========
+function renderCheckout() {
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const itemSummary = cart.map(i => `<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-muted);padding:6px 0;border-bottom:1px solid var(--card-border)"><span>${i.name} (${i.size}) × ${i.qty}</span><span>$${i.price * i.qty}</span></div>`).join('');
+
+  document.getElementById('checkoutContent').innerHTML = `
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.03em;margin-bottom:8px">Checkout</h1>
+    <p style="font-size:14px;color:var(--text-muted);margin-bottom:24px">Last step. Tell me about your fursona and where to send it.</p>
+
+    <form id="checkoutForm" onsubmit="submitCommission(event)">
+
+      <div class="checkout-section">
+        <div class="checkout-section-h">Order Summary</div>
+        <div class="checkout-section-sub">${cart.length} item${cart.length !== 1 ? 's' : ''}</div>
+        ${itemSummary}
+        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:var(--text-muted)"><span>Subtotal</span><span>$${subtotal}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;color:var(--text-muted)"><span>Estimated tax (8%)</span><span>$${(subtotal * 0.08).toFixed(2)}</span></div>
+      <div style="display:flex;justify-content:space-between;font-weight:600;font-size:16px;color:var(--text);padding-top:10px;border-top:0.5px solid var(--card-border);margin-top:4px"><span>Estimated Total</span><span>$${(subtotal * 1.08).toFixed(2)}</span></div>
+      <div style="font-size:11px;color:var(--text-dim);margin-top:6px;line-height:1.6">Tax estimated at 8% for US orders. Exact amount varies by state and is calculated at fulfillment. International customers — tax not included, I'll reach out directly.</div>
+      <div style="margin-top:16px;background:rgba(192,57,43,0.08);border:1px solid var(--red-dim);border-radius:6px;padding:12px 14px;">
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px">Due today: $25 design deposit</div>
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.6">The remaining <span id="balanceDue">$${(Math.max(0, subtotal * 1.08 - 25)).toFixed(2)}</span> is due only after you approve your mockup. Nothing is printed until you say so.</div>
+      </div>
+      </div>
+
+      <div class="checkout-section">
+        <div class="checkout-section-h">Your Fursona</div>
+        <div class="checkout-section-sub">Default details applied to all items. You can override per-item with notes during cart review.</div>
+        <div class="field-grid-2">
+          <div class="pdp-form-row">
+            <label class="pdp-label">Fursona Name <span class="req">*</span></label>
+            <input type="text" name="fursonaName" class="pdp-input" required>
+          </div>
+          <div class="pdp-form-row">
+            <label class="pdp-label">Species <span class="req">*</span></label>
+            <input type="text" name="species" class="pdp-input" placeholder="e.g. Wolf, Fox, Dragon" required>
+          </div>
+          <div class="pdp-form-row">
+            <label class="pdp-label">Primary Color <span class="req">*</span></label>
+            <input type="text" name="primaryColor" class="pdp-input" placeholder="Hex code or description" required>
+          </div>
+          <div class="pdp-form-row">
+            <label class="pdp-label">Accent Colors</label>
+            <input type="text" name="accentColors" class="pdp-input" placeholder="e.g. White chest, red paws">
+          </div>
+          <div class="pdp-form-row">
+            <label class="pdp-label">Eye Color <span class="req">*</span></label>
+            <input type="text" name="eyeColor" class="pdp-input" required>
+          </div>
+          <div class="pdp-form-row">
+            <label class="pdp-label">Vibe / Aesthetic</label>
+            <input type="text" name="vibe" class="pdp-input" placeholder="e.g. Dark, Sporty, Pastel">
+          </div>
+        </div>
+        <div class="pdp-form-row">
+          <label class="pdp-label">Distinctive Markings or Features</label>
+          <textarea name="markings" class="pdp-textarea" placeholder="Scars, unique features, special markings..."></textarea>
+        </div>
+      </div>
+
+      <div class="checkout-section">
+        <div class="checkout-section-h">Reference Files</div>
+        <div class="checkout-section-sub">Send your ref sheet, sticker art, and any reference images directly after submitting. Higher resolution = better design quality.</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px">
+          <a href="https://instagram.com/kokurothewolf" target="_blank" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;text-decoration:none;transition:border-color .15s" onmouseover="this.style.borderColor='var(--red-dim)'" onmouseout="this.style.borderColor='var(--card-border)'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--red-bright)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="var(--red-bright)" stroke="none"/></svg>
+            <div style="text-align:center">
+              <div style="font-size:13px;font-weight:600;color:var(--text)">Instagram DM</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px">@kokurothewolf</div>
+            </div>
+          </a>
+          <a href="https://t.me/kokurothewolf" target="_blank" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;text-decoration:none;transition:border-color .15s" onmouseover="this.style.borderColor='var(--red-dim)'" onmouseout="this.style.borderColor='var(--card-border)'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--red-bright)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            <div style="text-align:center">
+              <div style="font-size:13px;font-weight:600;color:var(--text)">Telegram</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px">@kokurothewolf</div>
+            </div>
+          </a>
+          <a href="#" onclick="navigator.clipboard&&navigator.clipboard.writeText('kokurothewolf');this.querySelector('.dc-copied').style.display='block';setTimeout(()=>this.querySelector('.dc-copied').style.display='none',2000);return false" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;text-decoration:none;cursor:pointer;transition:border-color .15s;position:relative" onmouseover="this.style.borderColor='var(--red-dim)'" onmouseout="this.style.borderColor='var(--card-border)'">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--red-bright)"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.002.022.015.043.03.056a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+            <div style="text-align:center">
+              <div style="font-size:13px;font-weight:600;color:var(--text)">Discord</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px">click to copy username</div>
+            </div>
+            <div class="dc-copied" style="display:none;position:absolute;top:8px;right:8px;font-size:10px;font-weight:600;background:var(--red);color:#fff;padding:2px 6px;border-radius:4px">Copied!</div>
+          </a>
+        </div>
+
+        <div style="background:rgba(192,57,43,0.08);border:1px solid var(--red-dim);border-radius:6px;padding:12px 14px;font-size:12px;color:var(--text-muted);line-height:1.7;margin-bottom:14px">
+          <strong style="color:var(--text)">Important:</strong> After submitting, send your ref sheet and any reference images via one of the options above. Include your <strong style="color:var(--red-bright)">order reference number</strong> (shown on your receipt) so I can match your files to your commission. The higher the resolution the better — full-size PNG or JPG preferred.
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" name="copyrightOk" required>
+          <span>I confirm my reference images are original artwork I own rights to, or non-copyrighted material. I understand copyrighted IP from existing franchises cannot be included in designs.</span>
+        </label>
+      </div>
+
+      <div class="checkout-section">
+        <div class="checkout-section-h">QR Code (Optional)</div>
+        <div class="checkout-section-sub">Free add-on. We'll print a QR code into your design that links to wherever you want.</div>
+        <div class="pdp-form-row">
+          <label class="pdp-label">QR Destination URL</label>
+          <input type="url" name="qrUrl" class="pdp-input" placeholder="https://tiktok.com/@yourname or any URL">
+        </div>
+      </div>
+
+      <div class="checkout-section">
+        <div class="checkout-section-h">Contact</div>
+        <div class="field-grid-2">
+          <div class="pdp-form-row">
+            <label class="pdp-label">Full Name <span class="req">*</span></label>
+            <input type="text" name="fullName" class="pdp-input" required>
+          </div>
+          <div class="pdp-form-row">
+            <label class="pdp-label">Email <span class="req">*</span></label>
+            <input type="email" name="email" class="pdp-input" required>
+          </div>
+          <div class="pdp-form-row">
+            <label class="pdp-label">TikTok / Instagram Handle</label>
+            <input type="text" name="social" class="pdp-input" placeholder="@username">
+          </div>
+          <div class="pdp-form-row">
+            <label class="pdp-label">Discord Username</label>
+            <input type="text" name="discord" class="pdp-input">
+          </div>
+        </div>
+        <div class="pdp-form-row">
+          <label class="pdp-label">Preferred Contact for Mockup Delivery <span class="req">*</span></label>
+          <select name="preferredContact" class="pdp-select" required>
+            <option value="">Select...</option>
+            <option>Email</option><option>Discord DM</option><option>TikTok DM</option><option>Instagram DM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="checkout-section">
+        <div class="checkout-section-h">Shipping Address</div>
+        <div class="checkout-section-sub">Your print partner ships directly to you. Address is only used for fulfillment.</div>
+        <div class="pdp-form-row">
+          <label class="pdp-label">Street Address <span class="req">*</span></label>
+          <input type="text" name="street" class="pdp-input" required>
+        </div>
+        <div class="field-grid-2">
+          <div class="pdp-form-row">
+            <label class="pdp-label">City <span class="req">*</span></label>
+            <input type="text" name="city" class="pdp-input" required>
+          </div>
+          <div class="pdp-form-row">
+            <label class="pdp-label">State / Province <span class="req">*</span></label>
+            <input type="text" name="state" class="pdp-input" required>
+          </div>
+          <div class="pdp-form-row">
+            <label class="pdp-label">ZIP / Postal Code <span class="req">*</span></label>
+            <input type="text" name="zip" class="pdp-input" required>
+          </div>
+          <div class="pdp-form-row">
+            <label class="pdp-label">Country <span class="req">*</span></label>
+            <input type="text" name="country" class="pdp-input" value="United States" required>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="checkout-section">
+        <div class="checkout-section-h">Pay $25 Design Deposit</div>
+        <div class="checkout-section-sub">Locks your commission slot. Balance is due only after you approve your mockup. Nothing is printed until you say so.</div>
+        <div class="payment-buttons">
+          <a class="pay-btn pay-btn-venmo"
+             href="https://venmo.com/u/kokurothewolf?txn=pay&amount=25&note=Kokuro%20Customs%20Design%20Deposit"
+             target="_blank" rel="noopener">
+            <div class="pay-btn-left">
+              <div class="pay-btn-logo pay-btn-logo-venmo">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M18.7 2c.7 1.2 1 2.4 1 3.9 0 4.9-4.2 11.2-7.6 15.6H5.2L2 4.3l6.9-.7 1.8 7.3c1.7-2.8 3.8-7.2 3.8-10.2 0-1.6-.3-2.8-.8-3.7H18.7z"/></svg>
+              </div>
+              <div class="pay-btn-info">
+                <span class="pay-btn-name">Pay with Venmo <span class="pay-preferred">Preferred</span></span>
+                <span class="pay-btn-handle">@kokurothewolf</span>
+              </div>
+            </div>
+            <span class="pay-btn-amount">$25</span>
+          </a>
+
+          <div class="payment-divider"><span>or</span></div>
+
+          <a class="pay-btn pay-btn-cashapp"
+             href="https://cash.app/$kokurothewolf/25"
+             target="_blank" rel="noopener">
+            <div class="pay-btn-left">
+              <div class="pay-btn-logo pay-btn-logo-cashapp">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="black"><path d="M20.7 0H3.3C1.5 0 0 1.5 0 3.3v17.4C0 22.5 1.5 24 3.3 24h17.4c1.8 0 3.3-1.5 3.3-3.3V3.3C24 1.5 22.5 0 20.7 0zm-5.3 14.2c-.2.8-.7 1.5-1.4 2-.6.4-1.3.7-2.1.8l.2 1c.1.3-.1.6-.4.7l-1 .2c-.3.1-.6-.1-.7-.4l-.2-1.1c-.6-.1-1.1-.3-1.6-.5-.5-.3-.9-.5-1.2-.8-.2-.2-.2-.6 0-.8l.8-.9c.2-.2.5-.2.7-.1.3.2.7.4 1.1.6.4.1.9.2 1.4.2.5 0 .9-.1 1.2-.3.3-.2.4-.5.3-.8-.1-.3-.4-.5-.8-.7-.4-.2-1-.4-1.7-.6-.8-.2-1.4-.5-1.9-.8-.5-.3-.8-.7-1-1.1-.2-.4-.2-.9-.1-1.4.2-.8.7-1.4 1.4-1.9.5-.3 1.1-.6 1.8-.7l-.2-1c-.1-.3.1-.6.4-.7l1-.2c.3-.1.6.1.7.4l.2 1c.5.1 1 .2 1.4.4.4.2.8.4 1.1.7.2.2.2.6-.1.8l-.8.8c-.2.2-.5.2-.7.1-.5-.3-1.1-.5-1.8-.5-.5 0-.8.1-1.1.3-.2.2-.3.4-.3.7 0 .2.1.4.4.6.3.2.8.4 1.5.6.8.2 1.5.5 2 .8.5.3.9.7 1.1 1.2.3.4.3.9.2 1.4z"/></svg>
+              </div>
+              <div class="pay-btn-info">
+                <span class="pay-btn-name">Pay with Cash App</span>
+                <span class="pay-btn-handle">$kokurothewolf</span>
+              </div>
+            </div>
+            <span class="pay-btn-amount">$25</span>
+          </a>
+        </div>
+
+        <div class="txn-confirm">
+          <div class="txn-confirm-title">Confirm your payment</div>
+          <p style="font-size:12px;color:var(--text-muted);margin-bottom:12px;line-height:1.6">After paying, enter your Venmo or Cash App transaction ID or username below so I can match your payment to your commission.</p>
+          <div class="pdp-form-row">
+            <label class="pdp-label">Your Venmo or Cash App username <span class="req">*</span></label>
+            <input type="text" name="paymentUsername" class="pdp-input" placeholder="e.g. @yourvenmo or $yourcashapp" required>
+          </div>
+          <div class="pdp-form-row" style="margin-top:10px">
+            <label class="pdp-label">Payment method used <span class="req">*</span></label>
+            <select name="paymentMethod" class="pdp-select" required>
+              <option value="">Select...</option>
+              <option>Venmo</option>
+              <option>Cash App</option>
+            </select>
+          </div>
+          <div class="payment-note">
+            Having trouble? DM me directly on
+            <a href="https://venmo.com/u/kokurothewolf" target="_blank">Venmo</a> or
+            <a href="https://cash.app/$kokurothewolf" target="_blank">Cash App</a>.
+            Your slot is reserved once I confirm receipt — usually within a few hours.
+          </div>
+        </div>
+      </div>
+
+      <div class="checkout-section">
+        <div class="checkout-section-h">Agreements</div>
+        <label class="checkbox-row"><input type="checkbox" required><span><strong>Payment:</strong> I understand a <strong>$25 non-refundable design deposit</strong> is due within 24 hours to lock my slot. The remaining balance is due only after I approve the final mockup — nothing is printed until then.</span></label>
+        <label class="checkbox-row"><input type="checkbox" required><span><strong>Revisions:</strong> Two free revision rounds are included. Additional revisions are $10 each. Nothing prints until I approve the final mockup.</span></label>
+        <label class="checkbox-row"><input type="checkbox" required><span><strong>Refunds:</strong> The $25 design deposit is non-refundable as it covers design labor. If I cancel after deposit but before approval, the deposit is forfeited. If I cancel before the deposit is paid, no charge applies.</span></label>
+        <label class="checkbox-row" style="background:var(--accent);border:2.5px solid var(--ink);border-radius:12px;padding:14px 16px;margin-top:6px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-.4deg)"><input type="checkbox" name="goodPup" value="yes" required><span><strong>Most importantly 🐾:</strong> Yes, I am a good boy / good girl / good pup. <em>(Required by Kokuro. No exceptions.)</em></span></label>
+        <label class="checkbox-row"><input type="checkbox" name="promoConsent"><span style="color:var(--color-text-secondary)"><strong style="color:var(--color-text-primary)">Promotional use (optional):</strong> I'm happy for Kokuro Customs (@kokurothewolf) to share mockups and photos of my completed order on TikTok and Instagram. My fursona name may be mentioned. I can change my mind at any time by DM.</span></label>
+      </div>
+
+      <div class="cart-actions-bar">
+        <button type="button" class="btn-outline" onclick="navigate('cart')">← Back to Cart</button>
+        <button type="submit" class="btn-primary" style="flex:1">Submit & Await Deposit Link →</button>
+      </div>
+    </form>
+  `;
+
+  // Wire up file upload
+  document.getElementById('fileInput').addEventListener('change', handleFileUpload);
+}
+
+let uploadedFiles = [];
+const MAX_TOTAL_MB = 9;
+function handleFileUpload(e) {
+  const newFiles = Array.from(e.target.files);
+  const combined = uploadedFiles.concat(newFiles);
+  const totalBytes = combined.reduce((s, f) => s + f.size, 0);
+  const totalMB = totalBytes / (1024 * 1024);
+  if (totalMB > MAX_TOTAL_MB) {
+    const warningEl = document.getElementById('fileWarning');
+    if (warningEl) warningEl.style.display = 'block';
+    const allowed = newFiles.filter(f => {
+      const testTotal = uploadedFiles.reduce((s,x) => s + x.size, 0) + f.size;
+      return testTotal / (1024 * 1024) <= MAX_TOTAL_MB;
+    });
+    uploadedFiles = uploadedFiles.concat(allowed);
+  } else {
+    const warningEl = document.getElementById('fileWarning');
+    if (warningEl) warningEl.style.display = 'none';
+    uploadedFiles = combined;
+  }
+  renderFileList();
+}
+function renderFileList() {
+  const list = document.getElementById('fileList');
+  list.innerHTML = uploadedFiles.map((f, i) =>
+    `<div class="file-item"><span class="file-item-name">📄 ${f.name} (${(f.size/1024).toFixed(0)} KB)</span><button type="button" class="file-remove" onclick="removeFile(${i})">×</button></div>`
+  ).join('');
+}
+function removeFile(i) {
+  uploadedFiles.splice(i, 1);
+  renderFileList();
+}
+
+// ========== SUBMISSION ==========
+async function submitCommission(e) {
+  e.preventDefault();
+  const form = e.target;
+  const fd = new FormData(form);
+  const data = Object.fromEntries(fd.entries());
+
+  // Build a structured payload
+  const payload = {
+    cart: cart,
+    cart_total: cart.reduce((s, i) => s + i.price * i.qty, 0),
+    fursona: {
+      name: data.fursonaName,
+      species: data.species,
+      primary_color: data.primaryColor,
+      accent_colors: data.accentColors,
+      eye_color: data.eyeColor,
+      vibe: data.vibe,
+      markings: data.markings
+    },
+    qr_url: data.qrUrl,
+    contact: {
+      name: data.fullName,
+      email: data.email,
+      social: data.social,
+      discord: data.discord,
+      preferred: data.preferredContact
+    },
+    shipping: {
+      street: data.street,
+      city: data.city,
+      state: data.state,
+      zip: data.zip,
+      country: data.country
+    },
+    files: uploadedFiles.map(f => ({ name: f.name, size: f.size }))
+  };
+
+  // ============================================================
+  // FORMSPREE INTEGRATION
+  // ============================================================
+  // Replace YOUR_FORMSPREE_ID with your actual Formspree form ID.
+  // Sign up free at https://formspree.io and create a new form
+  // to get your form ID. Then paste it below.
+  // ============================================================
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgodvwrd';
+
+  try {
+    // Build a multipart form to include both data and files
+    const submitData = new FormData();
+    submitData.append('summary', `${cart.length} item commission for ${data.fursonaName} (${data.species})`);
+    submitData.append('cart_items', cart.map(i => `${i.qty}× ${i.name} (${i.size}) - $${i.price * i.qty}${i.frontText ? ' — Front: '+i.frontText : ''}${i.backText ? ', Back: '+i.backText : ''}${i.number ? ', #'+i.number : ''}${i.notes ? ' [NOTES: '+i.notes+']' : ''}`).join('\n'));
+    submitData.append('cart_total', `$${payload.cart_total}`);
+    submitData.append('fursona_name', data.fursonaName);
+    submitData.append('species', data.species);
+    submitData.append('primary_color', data.primaryColor);
+    submitData.append('accent_colors', data.accentColors);
+    submitData.append('eye_color', data.eyeColor);
+    submitData.append('vibe', data.vibe);
+    submitData.append('markings', data.markings);
+    submitData.append('qr_url', data.qrUrl || 'None');
+    submitData.append('full_name', data.fullName);
+    submitData.append('email', data.email);
+    submitData.append('social', data.social);
+    submitData.append('discord', data.discord);
+    submitData.append('preferred_contact', data.preferredContact);
+    submitData.append('shipping_address', `${data.street}\n${data.city}, ${data.state} ${data.zip}\n${data.country}`);
+    submitData.append('phone', data.phone || 'Not provided');
+    submitData.append('payment_method', data.paymentMethod || 'Not specified');
+    submitData.append('payment_username', data.paymentUsername || 'Not provided');
+    submitData.append('deposit_paid', '$25 design deposit');
+    submitData.append('balance_due', `$${payload.cart_total - 25} due after mockup approval`);
+    submitData.append('copyright_confirmed', data.copyrightOk ? 'Yes' : 'No');
+    submitData.append('promo_consent', data.promoConsent ? 'Yes - approved for promotional use' : 'No - do not use for promotion');
+    submitData.append('estimated_tax', `$${(payload.cart_total * 0.08).toFixed(2)} (8% estimate — exact calculated at fulfillment)`);
+    submitData.append('estimated_total', `$${(payload.cart_total * 1.08).toFixed(2)}`);
+    submitData.append('order_reference', window._lastReceipt ? window._lastReceipt.orderRef : 'N/A');
+
+    // Files sent separately via Instagram/Telegram/Discord — not submitted through form to ensure reliable delivery
+
+    const submitBtn = form.querySelector('button[type=submit]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+
+    if (FORMSPREE_ENDPOINT.includes('YOUR_FORMSPREE_ID')) {
+      // Demo mode — Formspree not configured
+      console.log('Commission payload (demo mode):', payload);
+      console.log('Files:', uploadedFiles);
+      alert('DEMO MODE: Formspree not yet configured. Check the browser console to see the data that would be submitted. Replace YOUR_FORMSPREE_ID in the code with your actual Formspree form ID to enable real submissions.');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit & Await Deposit Link →';
+      return;
+    }
+
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      body: submitData,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
+      window._lastReceipt = {
+        items: [...cart],
+        subtotal: cart.reduce((s,i) => s + i.price * i.qty, 0),
+        deposit: 25,
+        name: data.fullName,
+        email: data.email,
+        fursonaName: data.fursonaName,
+        paymentMethod: data.paymentMethod,
+        paymentUsername: data.paymentUsername,
+        orderRef: 'KC-' + Date.now().toString(36).toUpperCase().slice(-6),
+        timestamp: new Date().toLocaleString('en-US', {dateStyle:'long', timeStyle:'short'})
+      };
+      cart = [];
+      saveCart();
+      navigate('success');
+    } else {
+      let errDetail = 'Submission failed';
+      try {
+        const errData = await response.json();
+        if (errData && errData.error) errDetail = errData.error;
+        if (errData && errData.errors) errDetail = errData.errors.map(e => e.message).join(', ');
+      } catch(e) {}
+      console.error('Formspree error:', errDetail);
+      throw new Error(errDetail);
+    }
+  } catch (err) {
+    console.error(err);
+    alert('Something went wrong submitting your commission. Please try again or DM me on TikTok @kokurothewolf.');
+    const submitBtn = form.querySelector('button[type=submit]');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit & Await Deposit Link →';
+  }
+}
+
+// ========== UTILITY ==========
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// QR decorative grid
+(function(){
+  const g = document.getElementById('qrGrid');
+  if (!g) return;
+  const pattern = [1,1,1,1,1,1,1,0,1,0,1,1,0,0,0,0,0,1,0,0,1,1,1,0,1,1,1,0,1,0,1,0,0,1,0,1,1,1,0,1,0,0,1,1,1,0,0,0,0,0,1,0,1,0,1,1,1,1,1,1,1,1,0,1,1,0,0,0,0,0,0,0,0,0,0,1,0,1,0,1,1,0,1,0,0,1,0,1,0,1,1,0,1,0,1,1,0,1,1,0,0,1,0,0,1,0,1,1,0,0,1,1,0,1,1,0,1,0,1,1,1];
+  pattern.forEach(v => {
+    const c = document.createElement('div');
+    c.className = 'qr-cell';
+    c.style.background = v ? '#111' : '#fff';
+    g.appendChild(c);
+  });
+})();
+
+// ========== RECEIPT ==========
+function renderReceipt() {
+  const r = window._lastReceipt;
+  const el = document.getElementById('receiptBlock');
+  if (!r || !el) return;
+  const balance = parseFloat((r.subtotal * 1.08 - r.deposit).toFixed(2));
+  const itemRows = r.items.map(i => `
+    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--card-border);font-size:13px;">
+      <div>
+        <div style="font-weight:500;color:var(--text)">${i.qty}× ${i.name}</div>
+        <div style="color:var(--text-muted);font-size:12px;margin-top:2px">
+          Size: ${i.size}${i.frontText ? ' · Front: '+i.frontText : ''}${i.number ? ' · #'+i.number : ''}
+        </div>
+      </div>
+      <div style="font-weight:500;color:var(--text)">$${i.price * i.qty}</div>
+    </div>`).join('');
+
+  el.innerHTML = `
+    <div style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;overflow:hidden;">
+      <div style="background:#0d0d0d;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--card-border);">
+        <div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.06em;color:var(--text)"><span style="color:var(--red-bright)">KOKURO</span> CUSTOMS</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px">Commission Receipt</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:12px;font-weight:600;color:var(--text);">${r.orderRef}</div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px">${r.timestamp}</div>
+        </div>
+      </div>
+
+      <div style="padding:16px 20px;border-bottom:1px solid var(--card-border);">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Commission for</div>
+        <div style="font-size:14px;font-weight:500;color:var(--text)">${r.name}</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:2px">${r.email}</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:2px">Fursona: ${r.fursonaName}</div>
+      </div>
+
+      <div style="padding:16px 20px;border-bottom:1px solid var(--card-border);">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Items ordered</div>
+        ${itemRows}
+        <div style="display:flex;justify-content:space-between;padding:10px 0 4px;font-size:13px;color:var(--text-muted)"><span>Commission subtotal</span><span>$${r.subtotal}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:4px 0;font-size:13px;color:var(--text-muted)"><span>Estimated tax (8%)</span><span>$${(r.subtotal * 0.08).toFixed(2)}</span></div>
+      </div>
+
+      <div style="padding:16px 20px;border-bottom:1px solid var(--card-border);">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px">Payment breakdown</div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;">
+          <span style="color:var(--text-muted)">Design deposit ${r.paymentMethod ? '('+r.paymentMethod+' @'+r.paymentUsername+')' : ''}</span>
+          <span style="color:#5cb85c;font-weight:600">- $${r.deposit} paid</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:15px;font-weight:600;border-top:1px solid var(--card-border);margin-top:6px;padding-top:12px;">
+          <span style="color:var(--text)">Balance due after mockup approval</span>
+          <span style="color:var(--red-bright)">$${balance}</span>
+        </div>
+      </div>
+
+      <div style="padding:14px 20px;background:#0d0d0d;">
+        <div style="font-size:12px;color:var(--text-muted);line-height:1.7">
+          <strong style="color:var(--text)">What happens next:</strong> I'll review your order and contact you via ${r.paymentMethod || 'your preferred method'} within 24 hours to confirm your deposit was received. Once confirmed, design starts — mockup delivered in 3–5 business days.<br>
+          <strong style="color:var(--text)">Next step:</strong> Send your ref sheet and reference images via Instagram, Telegram, or Discord — include your order reference number <strong style="color:var(--red-bright)">${r.orderRef}</strong> so I can match them to your commission.<br><br>
+          Questions? DM <a href="https://tiktok.com/@kokurothewolf" style="color:var(--red-bright)">@kokurothewolf</a>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ========== INIT ==========
+updateCartCount();
+handleRoute();
+</script>
+</body>
+</html>
